@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainfield zoning lookup</title>
+<meta name="description" content="Look up your street to compare today’s zoning in Plainfield Charter Township, Michigan with the proposed zoning. Made by residents, not an official township page.">
+<meta property="og:title" content="Plainfield zoning: look up your street">
+<meta property="og:description" content="Compare today’s zoning with what’s proposed. Made by residents, not an official township page.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111713);--ink:light-dark(#141a16,#e8eee9);--mute:light-dark(#4f5a53,#a9b5ad);--line:light-dark(#d8ddd9,#2e3832);--band:light-dark(#21412c,#183121);--bandink:#f4f8f3;--soft:light-dark(#f2f5f2,#18201b);--hit:light-dark(#fdebc8,#4a3511);--acc:#e8961e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandink)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.15;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}ul,ol{margin:0;padding-left:1.2em;max-width:68ch}li{margin-bottom:8px}
+a{color:inherit}.small{font-size:15px;color:var(--mute)}
+[hidden]{display:none!important}
+.find{position:relative;max-width:560px;margin-top:18px}
+.find label{display:block;font-weight:600;margin-bottom:6px}
+input,select{font:17px "Public Sans",system-ui,sans-serif;min-height:52px;width:100%;padding:0 14px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#opts{position:absolute;z-index:9;left:0;right:0;top:100%;margin-top:4px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#opts button{display:block;width:100%;text-align:left;border-radius:0;border-bottom:1px solid var(--line)}
+#opts button.on,#opts button:hover{background:var(--hit)}#opts p{padding:12px 14px;margin:0}
+.head2{font-size:15px;margin:14px 0 0;color:#dce8dd}
+button{font:600 16px "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border-radius:0}.seg button+button{border-left:1px solid var(--line)}
+.tog{border:1px solid var(--line)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#view{position:relative;height:clamp(360px,66vh,680px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}#stage img{position:absolute;left:0;top:0;display:block;max-width:none;pointer-events:none}
+#right{position:absolute;inset:0}#stage.mp #imgDraft{filter:grayscale(1) contrast(.45) brightness(1.45)}#stage.mp #chg{display:none}.plan b{display:block}div.plan{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:16px}div.p1,div.p3{border:2px solid light-dark(#1565c0,#6aa9ee)}div.p2{border:2px solid light-dark(#b3201a,#f0776d)}
+#pin{position:absolute;z-index:2;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:4px solid #0b0f0c;box-shadow:0 0 0 3px #fff,inset 0 0 0 3px #fff;pointer-events:none}
+#handle{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;z-index:3;display:flex;justify-content:center;touch-action:none}
+#handle::before{content:"";width:3px;background:#141a16;box-shadow:0 0 0 1px #fff}
+#handle span{position:absolute;bottom:14px;background:#141a16;color:#fff;border-radius:6px;font:600 14px "Public Sans",sans-serif;padding:8px 10px;white-space:nowrap}
+.tag{position:absolute;top:10px;z-index:2;background:rgba(20,26,22,.88);color:#fff;font-size:14px;font-weight:600;padding:4px 8px;border-radius:5px;pointer-events:none}#tagL{left:10px}#tagR{right:10px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:8px 0 0}.sw{display:inline-block;width:.85em;height:.85em;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px solid rgba(0,0,0,.3)}
+.verdict{background:var(--hit);padding:14px 16px;border-radius:8px;margin:0 0 12px}.verdict b{display:block;font-size:19px;line-height:1.25;margin-bottom:4px}.verdict.same{background:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:16px}caption{text-align:left;font-size:15px;color:var(--mute);padding-bottom:6px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:var(--band);color:var(--bandink);font-size:15px}
+tbody th{font-weight:600;width:27%}td.new{background:var(--hit);font-weight:600}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.picks button{border:1px solid var(--line);text-align:left;padding:8px 14px}
+.alt{background:var(--soft)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.say{background:var(--band);color:var(--bandink)}.say .small{color:#dce8dd}.say button{color:#141a16;background:#fff}
+.date{font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.1;display:block}
+.dates{display:grid;gap:16px;margin:0 0 8px}
+details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";font-size:24px;width:1.1em}details[open] summary::before{content:"−"}
+#list tbody tr{cursor:pointer}#list td{padding:8px 6px}
+footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:860px){.main,.two{grid-template-columns:minmax(0,1fr)}#view{height:min(440px,62svh)}}
+@media(max-width:600px){body{font-size:16px}table{font-size:15px}th,td{padding:8px 6px;overflow-wrap:anywhere;hyphens:auto}table{table-layout:fixed}
+/* phones: each topic on its own line, with Today and Proposed side by side under it */
+#result table,#result thead,#result tbody,#result caption{display:block}#result tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#result thead th:first-child{display:none}#result tbody th{grid-column:1/-1;width:auto;border:0;padding:10px 6px 0}#result td{padding-top:4px}#result td.new{margin-top:4px}
+#list thead th{font-size:14px;padding:8px 4px;hyphens:none}#list th:nth-child(1){width:20%}#list th:nth-child(2){width:26%}#list th:nth-child(3){width:17%}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>See what’s proposed for your street</h1>
+<p>Plainfield Charter Township is considering a new zoning map and new zoning rules for the whole township. Look up a street to compare today’s rules with the proposal.</p>
+<div class="find"><label for="q">Find your street</label>
+<input id="q" type="search" autocomplete="off" placeholder="Try Belmont or Kroes" role="combobox" aria-expanded="false" aria-controls="opts"><div id="opts" role="listbox" hidden></div></div>
+<p class="head2"><b>Not final yet, but a vote could come January 26, 2027.</b> Send written comments by <b>January 12</b> to be in the Planning Commission’s packet. <a href="#comment">How to comment</a>. Made by residents, not an official township page.</p>
+</div></header>
+
+<section class="band"><div class="wrap main">
+<div id="mapcol">
+<div class="bar"><div class="seg" role="group" aria-label="Map view"><button id="mCur" aria-pressed="true">Today</button><button id="mDraft" aria-pressed="false">Proposed</button><button id="mSwipe" aria-pressed="false">Slider</button></div>
+<div class="seg" role="group" aria-label="Zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zFit">Whole map</button></div>
+<button id="tPlan" class="tog" aria-pressed="false">Compare with the Master Plan</button></div>
+<div id="view"><div id="stage"><img id="imgCur" src="today.jpg" alt="Today’s zoning"><div id="right"><img id="imgDraft" src="proposed.jpg" alt="Proposed zoning"></div><img id="chg" src="outline.png" alt=""><img id="imgPlan" alt="" hidden></div>
+<div id="pin" hidden></div><div class="tag" id="tagL">Today</div><div class="tag" id="tagR">Proposed</div>
+<div id="handle" role="slider" tabindex="0" aria-label="Compare today and proposed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span>◀ slide ▶</span></div></div>
+<p class="key" id="key"></p>
+<p class="small" style="margin-top:8px"><b>Tap any spot</b> to see its zoning. On a phone, use two fingers to move or zoom the map.</p>
+<p class="small" id="noteZone">Switch between <b>Today</b> and <b>Proposed</b>. Both maps use the same colors, so <b>where the color changes, the zoning would change</b>. Some rules would change within a color too, so check the table. We redrew them because the township’s two maps use different colors for similar districts. White stripes mean today’s zoning was hard to read. The <a href="#docs">original maps</a> are linked below.</p>
+<p class="small" id="notePlan" hidden>The Master Plan is the township’s 2024 long-range guide. It says its map is a guide, that the marked areas are not a mandate, and that they don’t limit other changes. So “not in the plan” doesn’t mean a change isn’t allowed. On about two-thirds of the striped red land, today’s zoning is already denser than the plan’s map shows. Uncolored land isn’t getting denser zoning, or can’t be compared, such as planned developments and business land. Areas are approximate.</p>
+</div>
+<div id="result" aria-live="polite"></div>
+</div></section>
+
+<section class="band say" id="comment"><div class="wrap two">
+<div><h2>For it, against it, or just have questions? Speak up.</h2>
+<div class="dates"><div><span class="date">Tue, Jan 12</span>Get written comments in by this date to be in the Planning Commission’s meeting packet, according to township staff.</div>
+<div><span class="date">Tue, Jan 26</span>The Planning Commission takes it up again. The public hearing was held December 8. Meetings usually include a public comment period, but send your comments in writing to be sure they’re considered. The written record stays open until this meeting. Check the township’s agenda for the time.</div>
+<div><span class="date">After that</span>The Township Board makes the final decision. That date isn’t set yet.</div></div></div>
+<div><h3>Where to send a comment</h3>
+<p><b>Peter Elam, Senior Planner</b><br><a href="mailto:elamp@plainfieldmi.org">elamp@plainfieldmi.org</a> <button id="copy">Copy email</button><br>616-364-1190<br>6161 Belmont Ave NE, Belmont, MI 49306</p>
+<h3>What to include</h3><ul><li>Your name and street</li><li>Whether you support it, oppose it, or have a question</li><li>The part that matters to you, such as lot size, duplexes or a specific area</li><li>A request that it go to the Planning Commission</li></ul><p class="small" style="margin-top:10px">Comments sent to the township can become public, so leave out anything private.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap"><h2>Reasons people may support it or have concerns</h2><div class="two">
+<div><h3>In favor</h3><ul><li>More kinds of housing, including options for downsizing, first homes and family members.</li><li>Owners could do more with their own land, such as adding a small second home (an accessory dwelling unit, or ADU).</li><li>Fewer districts and a shorter, simpler rulebook.</li><li>More places where homes and small businesses can mix, such as Belmont Village.</li><li>The township’s consultant says it carries out the 2024 Master Plan.</li></ul></div>
+<div><h3>Concerns</h3><ul><li>Smaller lots and more homes could change the feel of some areas.</li><li>More homes can mean more traffic and more demand on roads, sewer, water and schools.</li><li>Some cluster developments could be approved without a public hearing or mailed notice. Today they need a rezoning, with both.</li></ul></div>
+</div><p class="small" style="margin-top:14px">A zoning change doesn’t build anything or make anyone sell or divide land. It changes what an owner could ask to do later. Private rules, such as HOA covenants, still apply.</p></div></section>
+
+<section class="band alt"><div class="wrap two">
+<div><h2>Read the township’s documents</h2><ul id="docs"></ul></div>
+<div><h2>How far to trust this page</h2><ul><li>It is a guide, not a legal answer. For a specific property, check the official maps or call the township.</li><li>Our maps are redrawn from the township’s, and today’s was read from a scanned image, so lines can be off by about 30 feet. Near a boundary, tap a few spots.</li><li>It uses the draft map posted December 7, 2026 and the draft ordinance posted December 3. The township could still change either one, and this page may not show later changes. Last updated December 27, 2026.</li><li>Today’s map is dated January 2025. We added the Kroes Farm planned development, approved November 10, 2025. Other rezonings since then may be missing.</li><li>The table shows the main housing rules, not every rule. River, floodplain and wellhead areas have extra limits.</li></ul></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<details><summary>See every area moving to a different kind of district</summary><p id="count" class="small"></p><div class="picks" style="max-width:420px"><select id="fType" aria-label="Type of change"><option value="">All changes</option></select></div>
+<table id="list"><thead><tr><th>Today</th><th>Proposed</th><th>Acres</th><th>Near</th></tr></thead><tbody></tbody></table></details>
+<details><summary>Old and new district names</summary><div id="gloss"></div></details>
+</div></section>
+<footer class="band"><div class="wrap">Prepared by Plainfield Township residents, December 2026. Sources: current zoning ordinance (May 18, 2025) and map (January 2025); draft ordinance, draft map and consultant memo (December 2026). Not affiliated with the township. Some of the residents who made this page live near Sunset Bluff and are asking the township for changes to the draft.</div></footer>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body></html>
