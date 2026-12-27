@@ -1,7 +1,7 @@
 /* District rules. Today = ordinance effective May 18, 2025. New = December 3, 2026 draft (Tables 6.03.B, 7.03.A, 11.01.B, 12.01.A). */
 const NAMES={RP:"Rural Preservation",RE:"Rural Estate",SR:"Suburban Residential",NR:"Neighborhood Residential",MHP:"Manufactured Home Park",PUD:"Planned Unit Development",LI:"Light Industrial",I:"Industrial",VC:"Village Commercial",CC:"Commuter Commercial",MXU:"Mixed-Use Commercial",O:"Office","R-1A":"Residential","R-1B":"Residential","R-1C":"Residential","R-2":"Two-family Residential","R-3":"Multi-family Residential","R-4":"Mobile home park","C-1":"Commercial","C-5":"Freeway Commercial"};
 const T={lot:"Smallest lot for one house",width:"Narrowest lot",duplex:"Duplexes",multi:"Buildings with 3 or more homes",adu:"Accessory dwelling unit (ADU), such as a backyard or in-law unit",cluster:"Homes clustered on smaller lots",height:"Tallest building"};
-const pudC="Only by rezoning to a planned development, with a public hearing and Township Board vote";
+const pudC="Only by rezoning to a planned development, with mailed notice, public hearings and a Township Board vote";
 const no="Not allowed", oneFam={duplex:no,multi:no,adu:no,cluster:pudC};
 const TODAY={
 RP:{lot:"120,000 sq ft (about 2¾ acres); 40,000 for lots created before January 6, 2000",width:"200 ft",...oneFam},
@@ -13,10 +13,10 @@ RE:{lot:"43,560 sq ft (1 acre)",width:"150 ft",...oneFam},
 "R-3":{lot:"11,700 sq ft with public water and sewer; 13,000 without",width:"90 ft with water and sewer; 100 ft without",duplex:"Allowed",multi:"Allowed on 30,000 sq ft or more, with 4,400 sq ft per home",adu:no,cluster:pudC},
 "C-1":{multi:no,height:"30 ft / 2 stories"},VC:{multi:"Only as apartments above a business",height:"30 ft / 2 stories"},"C-5":{multi:no,height:"Up to 72 ft / 6 stories"},CC:{multi:no,height:"50 ft"},
 MXU:{multi:"Allowed",height:"60 ft; up to 80 with bonuses or 100 with special approval"},O:{multi:no},LI:{multi:no},I:{multi:no}};
-const rcd="Allowed on 3 acres or more, with up to 25% more homes and 30% open space. Planning Commission review; no public hearing required";
+const rcd="Allowed on 3 acres or more, with up to 25% more homes and 30% open space. Planning Commission review; no public hearing or mailed notice required";
 const adu="Allowed with a house, one per lot, usually only if the lot meets the district’s minimum size. Up to 864 sq ft (1,200 on more than 5 acres), and no more than 60% of the main home’s floor area. The owner must live in one of the two homes";
 const DRAFT={
-RP:{lot:"120,000 sq ft (about 2¾ acres)",width:"200 ft",duplex:"Only in open-space developments",multi:no,adu,cluster:"Allowed on 10 acres or more, with the same number of homes and 50% open space. Planning Commission review; no public hearing required"},
+RP:{lot:"120,000 sq ft (about 2¾ acres)",width:"200 ft",duplex:"Only in open-space developments",multi:no,adu,cluster:"Allowed on 10 acres or more, with the same number of homes and 50% open space. Planning Commission review; no public hearing or mailed notice required"},
 RE:{lot:"40,000 sq ft (just under 1 acre)",width:"100 ft",duplex:"Only in cluster or open-space developments",multi:no,adu,cluster:rcd+". Needs public water and sewer, or an agreement to connect later"},
 SR:{lot:"11,700 sq ft with public sewer; 40,000 without",width:"90 ft",duplex:"Allowed on corner lots at least 100 ft wide, with 11,700 sq ft or more",multi:"Only townhomes (up to 4 per building) in cluster developments",adu,cluster:rcd+". Needs public water and sewer, or an agreement to connect later"},
 NR:{lot:"5,000 sq ft",width:"50 ft",duplex:"Allowed on lots of 5,000 sq ft or more",multi:"3–4 homes on corner lots of 8,000 sq ft; 5 or more on 30,000 sq ft, with 4,400 sq ft per home",adu,cluster:pudC},
