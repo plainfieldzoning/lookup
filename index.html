@@ -60,14 +60,14 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 #hint{position:absolute;z-index:2;left:50%;bottom:14px;transform:translateX(-50%);background:var(--acc);color:#141a16;font-weight:800;font-size:16px;padding:9px 14px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}#hint.off{display:none}
 .choose{margin:0 0 12px}.choose label{display:block;font-weight:600;margin-bottom:6px}.choose div{display:flex;gap:8px}.choose select{flex:1;text-overflow:ellipsis}.choose button{border:1px solid var(--line);white-space:nowrap}
 .srcs .src{display:block}.cta{display:inline-block;background:var(--band);color:var(--bandink);font-weight:600;text-decoration:none;padding:12px 18px;border-radius:8px;margin-top:14px}#result .plan{margin-top:14px}
-.toMap{display:none;margin-bottom:12px}.eg{font-weight:600;font-size:15px;color:var(--mute);margin:0 0 4px}
+.toMap{display:none;margin-bottom:12px}#goRes{display:none;width:100%;margin-top:10px;background:var(--band);color:var(--bandink);font-weight:600}#keyBox{border:0;padding:0}#keyBox .key{margin:0 0 8px}.eg{font-weight:600;font-size:15px;color:var(--mute);margin:0 0 4px}
 .jump{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 0}.jump a{font-weight:600;padding:8px 0}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}.cards button{border:1px solid var(--line);text-align:left;font-weight:400;line-height:1.45;padding:14px 16px;display:flex;flex-direction:column;gap:4px}.cards button:hover{border-color:var(--ink)}.cards b{font-size:17px}.cards em{font-style:normal;font-size:15px;color:var(--mute);margin-top:auto}
 #cards h3{font-size:21px;margin:26px 0 12px}#rules summary{font-size:21px;font-weight:800;min-height:56px}#rules details{padding-bottom:10px}
 .src{display:none;font-weight:400;font-size:13px;line-height:1.4;color:var(--mute);margin-top:4px}
 #list tbody tr{cursor:pointer}#list td{padding:8px 6px}
 footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
-@media(max-width:860px){.toMap{display:inline-block}.cards,.main,.two{grid-template-columns:minmax(0,1fr)}#view{height:min(440px,62svh)}}
+@media(max-width:860px){.toMap{display:inline-block}#goRes{display:block}.cards,.main,.two{grid-template-columns:minmax(0,1fr)}#view{height:min(440px,62svh)}}
 @media(max-width:600px){.cards .more{display:none}.cards{gap:8px}.cards button{padding:10px 14px}.bar{gap:6px}.bar button{padding:0 11px}.jump{gap:0 16px;margin-top:8px;font-size:15px}body{font-size:16px}table{font-size:15px}th,td{padding:8px 6px;overflow-wrap:anywhere;hyphens:auto}table{table-layout:fixed}
 /* phones: each topic on its own line, with Today and Proposed side by side under it */
 .cmp,.cmp thead,.cmp tbody,.cmp caption{display:block}.cmp tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -94,7 +94,8 @@ footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
 <div id="hint">Tap any spot to see its rules</div>
 <div id="pin" hidden></div><div class="tag" id="tagL">Today</div><div class="tag" id="tagR">Proposed</div>
 <div id="handle" role="slider" tabindex="0" aria-label="Compare today and proposed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span>◀ slide ▶</span></div></div>
-<p class="key" id="key"></p>
+<button id="goRes">See today’s and proposed rules ↓</button>
+<details id="keyBox"><summary>What the colors mean</summary><p class="key" id="key"></p></details>
 <div class="bar" style="margin:12px 0"><button id="zFit" class="tog">Whole map</button><button id="tPlan" class="tog" aria-pressed="false">Compare with the Master Plan</button></div>
 <details id="noteZone"><summary>How to use this map</summary><ul class="small"><li>Tap a spot to compare its rules. On a phone, use two fingers to move or zoom.</li><li>Switch between <b>Today</b> and <b>Proposed</b>. Where the color changes, the zoning would change. Some rules would change within a color too.</li><li>White stripes mean today’s zoning was hard to read.</li><li>We redrew the township’s maps in matching colors. The <a href="#docs">originals</a> are linked below.</li></ul></details>
 <p class="small" id="notePlan" hidden>The Master Plan is the township’s 2024 long-range guide, not a mandate, and it doesn’t limit other changes. So “not in the plan” doesn’t mean a change isn’t allowed. On about two-thirds of the striped red land, today’s zoning is already denser than the plan’s map shows. Uncolored land isn’t getting denser zoning or can’t be compared. Areas are approximate.</p>
@@ -103,7 +104,7 @@ footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
 </div></section>
 
 <section class="band alt" id="districts"><div class="wrap"><h2>What would change in each district</h2>
-<p>A district is a zone with its own rules. Pick a change to see it on the map with a full table, or <a href="#mapcol">tap your property</a>.</p>
+<p>A district is a zone with its own rules. Pick a change to see it on the map with a full table, or <a href="#mapcol" class="lnk">tap your property on the map</a>.</p>
 <div class="verdict"><b>Two changes reach across many districts</b><ul><li><b class="in">Backyard and in-law units:</b> in almost every residential district, homeowners who live on site could add one accessory dwelling unit (ADU). Today, ADUs are allowed only in Mixed-Use Commercial.</li><li><b class="in">Clustered homes:</b> in Rural Estate and Suburban Residential, developers could group homes on smaller lots, with up to 25% more homes. No public hearing or mailed notice would be required, but the Planning Commission would review the plans. Sites need public water and sewer, or an agreement to connect later.</li></ul></div>
 <div id="cards"></div>
 <p class="small">Acres are our estimates. Smaller changes are in the list above the map. Mobile home parks would only get a new district name. Existing homes can generally stay.</p>
@@ -139,7 +140,7 @@ footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
 <table id="list"><thead><tr><th>Today</th><th>Proposed</th><th>Acres</th><th>Near</th></tr></thead><tbody></tbody></table></details>
 <details><summary>Old and new district names</summary><div id="gloss"></div></details>
 </div></section>
-<footer class="band"><div class="wrap">Prepared by Plainfield Township residents, December 2026. Sources: current zoning ordinance (May 18, 2025) and map (January 2025); draft ordinance, draft map and consultant memo (December 2026). Not affiliated with the township. Some of the residents who made this page live near Sunset Bluff and are asking the township for changes to the draft.</div></footer>
+<footer class="band"><div class="wrap">Prepared by Plainfield Township residents, December 2026. Sources: current zoning ordinance (May 18, 2025) and map (January 2025); draft ordinance, draft map and consultant memo (December 2026). Not affiliated with the township. Some of the residents who made this page are asking the township for changes to the draft.</div></footer>
 <script src="rules.js"></script>
 <script src="changes.js"></script>
 <script src="app.js"></script>

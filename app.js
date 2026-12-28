@@ -1,5 +1,7 @@
 {
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* a refresh starts at the top of the page; Back and Forward still return to where you were */
+if((performance.getEntriesByType("navigation")[0]||{}).type==="reload"){history.scrollRestoration="manual";const top=()=>scrollTo({top:0,behavior:"instant"});top();addEventListener("load",()=>{top();setTimeout(()=>{history.scrollRestoration="auto"},500)})}
 const label=c=>NAMES[c]?`${NAMES[c]} (${c})`:c;
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 $("docs").innerHTML=DOCS.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
@@ -8,7 +10,7 @@ const NEW=["RP","RE","SR","NR","MHP","PUD","VC","MXU","CC","O","LI","I"],OLD=["R
 /* plain-language color key; district codes are in the results table and the names list. Colors with no proposed district are left out of the Proposed view */
 const keyZone=m=>SCALE.map(([c,t,ds])=>m==="draft"&&!ds.some(d=>NEW.includes(d))?"":sw("background:"+c,t)).join("")+sw("background:#fff;border:2px solid #141a16","Outlined: would move to a different kind of district");
 const keyPlan=sw("background:#2c72c4","<b>In the plan:</b> denser zoning that fits the Master Plan’s map")+sw("background:repeating-linear-gradient(135deg,#5a0000 0 3px,#d6281e 3px 8px)","<b>Not in the plan:</b> denser zoning than the plan’s map shows")+sw("background:repeating-linear-gradient(45deg,#2c72c4 0 2px,#cfe3f8 2px 7px)","<b>In the plan, not proposed:</b> the plan’s map shows denser housing than the draft allows")+sw("background:#fff;border:2px dashed #141a16;border-radius:50%","Areas the plan marked for possible change to more housing types or mixed use");
-$("key").innerHTML=keyZone("cur");
+$("key").innerHTML=keyZone("cur");$("keyBox").open=innerWidth>860;
 $("gloss").innerHTML=`<table><caption>What most land in each district would be called. Some land would move to a different kind of district instead.</caption><thead><tr><th>Today</th><th>Proposed</th></tr></thead><tbody>${OLD.map(o=>{const n=RENAME[o]||o;return`<tr><td><b>${o}</b> ${esc(NAMES[o])}</td><td>${o==="C-1"?"No longer a district. The township’s summary says it would become <b>VC</b> Village Commercial or <b>CC</b> Commuter Commercial":o==="C-5"?"No longer a district. The township’s summary says it would become <b>CC</b> Commuter Commercial, but the draft map shows some as <b>LI</b> Light Industrial":n===o?"Same name":`<b>${n}</b> ${esc(NAMES[n])}`}</td></tr>`}).join("")}</tbody></table>`;
 $("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("elamp@plainfieldmi.org");b.textContent="Copied"}catch{b.textContent="Press and hold the address to copy"}};
 
@@ -54,7 +56,9 @@ const arrow=(c,d)=>c===d?`${NAMES[c]} (${c})`:`${label(c)} → ${label(d)}`;
 $("rules").innerHTML=RULES.map(([g,rows],i)=>`<details id="r${i}"${i?"":" open"}><summary>${esc(g)}</summary><table class="cmp"><thead><tr><th>Topic</th><th>Today</th><th>Proposed</th></tr></thead><tbody>${rows.map(([t,a,b,x,y])=>`<tr><th scope="row">${esc(t)}<span class="src">Today: ${esc(x)}<br>Draft: ${esc(y)}</span></th><td>${esc(a)}</td><td class="${/^No change/.test(b)?"":"new"}">${esc(b)}</td></tr>`).join("")}</tbody></table></details>`).join("");
 $("srcBtn").onclick=e=>{const on=$("rules").classList.toggle("srcs");e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Hide page numbers":"Show page numbers"};
 const phone=()=>innerWidth<861, toResult=()=>{if(phone())$("result").scrollIntoView({behavior:"instant",block:"start"})}; /* instant on purpose: smooth scrolling sometimes never started after a tap */
-$("result").addEventListener("click",e=>{if(e.target.closest(".toMap"))$("mapcol").scrollIntoView({behavior:"instant",block:"start"})});
+const toMap=()=>$("mapcol").scrollIntoView({behavior:"instant",block:"start"});
+document.addEventListener("click",e=>{const t=e.target.closest(".toMap,.lnk,.toSearch");if(!t)return;e.preventDefault();if(t.matches(".toSearch")){$("q").focus();$("q").scrollIntoView({behavior:"instant",block:"center"})}else{$("opts").hidden=true;$("q").setAttribute("aria-expanded","false");toMap()}});
+$("goRes").onclick=()=>toResult();
 const sayBtn=`<p><a class="cta" href="#comment">Send a comment by January 12</a></p>`;
 const backBtn=`<button class="toMap tog">↑ Back to the map</button>`;
 function render(title,c,d,unsure,near,plan,edge){
@@ -89,7 +93,7 @@ const zoomAt=(f,x,y)=>{const n=Math.min(4,Math.max(minS(),sc*f));tx=x-(x-tx)*n/s
 const center=(x,y,s)=>{sc=Math.max(minS(),s);tx=view.clientWidth/2-x*sc;ty=view.clientHeight/2-y*sc;apply()};
 const setMode=(m,p=false)=>{mode=m;plan=p;for(const[i,v]of[["mCur","cur"],["mSwipe","swipe"],["mDraft","draft"]])$(i).setAttribute("aria-pressed",!p&&v===m);
   $("tPlan").setAttribute("aria-pressed",p);if(p&&!$("imgPlan").getAttribute("src"))$("imgPlan").src="plan.png";$("imgPlan").hidden=!p;stage.classList.toggle("mp",p);if(m==="swipe"&&!p)split=.85;$("key").innerHTML=p?keyPlan:keyZone(m);$("noteZone").hidden=p;$("notePlan").hidden=!p;apply()};
-$("tPlan").onclick=()=>setMode(mode,!plan);
+$("tPlan").onclick=()=>{setMode(mode,!plan);if(plan)$("keyBox").open=true};
 $("mCur").onclick=()=>setMode("cur");$("mSwipe").onclick=()=>setMode("swipe");$("mDraft").onclick=()=>setMode("draft");
 const mid=f=>pin?zoomAt(f,pin[0]*sc+tx,pin[1]*sc+ty):zoomAt(f,view.clientWidth/2,view.clientHeight/2);
 $("zIn").onclick=()=>mid(1.5);$("zOut").onclick=()=>mid(1/1.5);$("zFit").onclick=fit;
@@ -104,7 +108,7 @@ const uns=(x,y)=>px[(Math.round(y)*W+Math.round(x))*4+1]>127;
 function nearest(x,y,max=9){if(at(x,y))return[x,y];for(let r=1;r<=max;r++){let b=null,bd=1e9;for(let i=-r;i<=r;i++)for(const[u,v]of[[i,-r],[i,r],[-r,i],[r,i]])if(at(x+u,y+v)){const d=u*u+v*v;if(d<bd){bd=d;b=[x+u,y+v]}}if(b)return b}return null}
 function spot(x,y,title){
   touched=true;unlight();$("hint").hidden=true;const p=nearest(x,y);pin=[x,y];{const e=p&&D.pairs[at(p[0],p[1])-1];pd=e?[e[0],e[1],uns(p[0],p[1])]:null}apply();
-  if(!p){$("result").innerHTML=`${backBtn}<h2>No zoning here</h2><p>That spot is a road, water or outside the township. Tap a nearby property.</p>`;return}
+  if(!p){$("result").innerHTML=`${backBtn}<h2>No zoning here</h2><p>That spot is a road, water or outside the township. <a href="#mapcol" class="lnk">Tap a nearby property on the map</a>.</p>`;return}
   const k=at(p[0],p[1]),[c,d]=D.pairs[k-1];let near=false;
   for(let a=0;a<8;a++){const q=at(p[0]+3*Math.cos(a*Math.PI/4),p[1]+3*Math.sin(a*Math.PI/4));if(q&&q!==k)near=true}
   const pl=(x,y)=>px[(Math.round(y)*W+Math.round(x))*4+2],b=pl(p[0],p[1]);let edge=false;
@@ -125,7 +129,7 @@ function light(c,d){
 function showPair(c,d,example){
   touched=true;pin=pd=null;if(plan)setMode(mode);fit();sel.value=c+"|"+d;light(c,d);
   const v=verdict(c,d),special=c==="PUD"||d==="PUD"||d==="MHP";
-  $("result").innerHTML=`${example?`<p class="eg">Example only. Tap your property or search your street to see yours.</p>`:backBtn}<h2>${esc(arrow(c,d))}</h2><p>About ${total(c,d)} acres, highlighted on the map.</p><div class="verdict ${v[0]}"><b>${v[1]}</b>${v[2]}</div>${special?"":table(c,d)}${sayBtn}`;
+  $("result").innerHTML=`${example?`<p class="eg">Example only. <a href="#mapcol" class="lnk">Tap your property on the map</a> or <a href="#q" class="toSearch">search your street</a> to see yours.</p>`:backBtn}<h2>${esc(arrow(c,d))}</h2><p>About ${total(c,d)} acres, highlighted on the map.</p><div class="verdict ${v[0]}"><b>${v[1]}</b>${v[2]}</div>${special?"":table(c,d)}${sayBtn}`;
 }
 const shown=new Set(CARDS.flatMap(([,l])=>l.map(p=>p.join("|"))));
 const opt=([c,d])=>`<option value="${c}|${d}">${c===d?`${c}: ${esc(NAMES[c])}`:`${c} → ${d}: ${esc(NAMES[c])} to ${esc(NAMES[d])}`} (${total(c,d)} acres)</option>`;
@@ -134,7 +138,7 @@ sel.innerHTML=`<option value="">Choose a district change</option>`+CARDS.map(([g
 sel.onchange=()=>{const[c,d]=sel.value.split("|");ready.then(()=>{if(d)showPair(c,d);else unlight()})};
 $("clear").onclick=()=>{unlight();apply()};
 $("cards").innerHTML=CARDS.map(([g,l])=>`<h3>${esc(g)}</h3><div class="cards">${l.map(([c,d])=>{const v=verdict(c,d);return`<button class="show" data-p="${c}|${d}"><b><i class="sw" style="background:${COL[c]}"></i>${esc(label(c))}${c===d?"":` → <i class="sw" style="background:${COL[d]}"></i>&#8288;${esc(label(d))}`}</b><span>${v[1]} <span class="more">${v[2]}</span></span><em>${total(c,d)} acres · <u>See map and table</u></em></button>`}).join("")}</div>`).join("");
-$("cards").addEventListener("click",e=>{const b=e.target.closest(".show");if(!b)return;const[c,d]=b.dataset.p.split("|");ready.then(()=>{showPair(c,d);$("mapcol").scrollIntoView({behavior:"instant",block:"start"})})});
+$("cards").addEventListener("click",e=>{const b=e.target.closest(".show");if(!b)return;const[c,d]=b.dataset.p.split("|");ready.then(()=>{showPair(c,d);toMap()})});
 /* street search */
 const S=D.streets.map(([n,l])=>({n,l,k:n.toLowerCase().replace(/ ne$/,"").replace(/[^a-z0-9 ]/g,""),s:slug(n)}));
 function pickStreet(s,hash=true){
@@ -143,9 +147,9 @@ function pickStreet(s,hash=true){
   for(const lab of s.l)for(const[x,y]of lab)for(let dx=-9;dx<=9;dx+=3)for(let dy=-9;dy<=9;dy+=3){const k=at(x+dx,y+dy);if(!k)continue;const u=uns(x+dx,y+dy);const e=tally.get(k)||{k,n:0,x:0,y:0,u:0,m:1e9};e.n++;if(u)e.u++;const m=dx*dx+dy*dy+(u?500:0);if(m<e.m&&m>40){e.m=m;e.x=x+dx;e.y=y+dy}tally.set(k,e)}
   const all=[...tally.values()],tot=all.reduce((a,e)=>a+e.n,0),list=all.filter(e=>e.n/tot>.08&&e.m<1e9).sort((a,b)=>b.n-a.n).slice(0,5);
   const f=s.l[0][Math.floor(s.l[0].length/2)];
-  if(!list.length){touched=true;unlight();center(f[0],f[1],1.3);pin=null;apply();$("result").innerHTML=`${backBtn}<h2>${esc(s.n)}</h2><p>Tap your property on the map to see its zoning.</p>`;return}
+  if(!list.length){touched=true;unlight();center(f[0],f[1],1.3);pin=null;apply();$("result").innerHTML=`${backBtn}<h2>${esc(s.n)}</h2><p><a href="#mapcol" class="lnk">Tap your property on the map</a> to see its zoning.</p>`;return}
   const go=e=>{center(e.x,e.y,1.3);spot(e.x,e.y,"Near "+s.n);const add=document.createElement("div");
-    add.innerHTML=(list.length>1?`<p><b>There is more than one zoning area around this street.</b> Pick one, or tap your property on the map:</p><div class="picks">${list.map((o,i)=>{const[c,d]=D.pairs[o.k-1];return`<button data-i="${i}" aria-pressed="${o===e}">${esc(o.u/o.n>.5?"Proposed: "+label(d):c===d?label(c)+", same district":label(c)+" → "+label(d))}</button>`}).join("")}</div>`:`<p>This is the zoning around the street’s label on the map. <b>Tap your property</b> to be sure.</p>`);
+    add.innerHTML=(list.length>1?`<p><b>There is more than one zoning area around this street.</b> Pick one, or <a href="#mapcol" class="lnk">tap your property on the map</a>:</p><div class="picks">${list.map((o,i)=>{const[c,d]=D.pairs[o.k-1];return`<button data-i="${i}" aria-pressed="${o===e}">${esc(o.u/o.n>.5?"Proposed: "+label(d):c===d?label(c)+", same district":label(c)+" → "+label(d))}</button>`}).join("")}</div>`:`<p>This is the zoning around the street’s label on the map. <a href="#mapcol" class="lnk">Tap your property on the map</a> to be sure.</p>`);
     $("result").querySelector("h2").after(add);add.querySelectorAll("button").forEach(b=>b.onclick=()=>go(list[+b.dataset.i]))};
   go(list[0]);
 }
@@ -155,10 +159,11 @@ function suggest(){
   const v=q.value.toLowerCase().replace(/^\s*\d{3,5}\s+/,"").replace(/[^a-z0-9 ]/g,"").replace(/\b(street|road|drive|avenue|lane|court|northeast|ne)\b/g,m=>({street:"st",road:"rd",drive:"dr",avenue:"ave",lane:"ln",court:"ct"}[m]||"")).trim();
   if(!v){close();return}
   const z=v.replace(/ /g,"");cand=S.map(s=>{const k=s.k.replace(/ /g,"");return{s,r:k.startsWith(z)?0:s.k.split(" ").some(w=>w.startsWith(z))?1:k.includes(z)?2:9}}).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||a.s.n.localeCompare(b.s.n)).slice(0,7).map(o=>o.s);
-  opts.innerHTML=cand.length?cand.map((s,i)=>`<button role="option" data-i="${i}">${esc(s.n)}</button>`).join(""):`<p>No match. Try part of the name, or tap the map below.</p>`;
+  opts.innerHTML=cand.length?cand.map((s,i)=>`<button role="option" data-i="${i}">${esc(s.n)}</button>`).join(""):`<p>No match. Try part of the name, or <a href="#mapcol" class="lnk">tap your property on the map</a>.</p>`;
   opts.hidden=false;q.setAttribute("aria-expanded","true");on=-1;
 }
-const choose=s=>ready.then(()=>{pickStreet(s);toResult()});
+/* on phones a search stops at the map, with the street pinned; the button under the map leads to the rules */
+const choose=s=>{q.blur();ready.then(()=>{pickStreet(s);if(phone())toMap()})};
 q.addEventListener("input",suggest);q.addEventListener("focus",()=>q.select());
 q.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(opts.hidden||!cand.length)return;e.preventDefault();on=(on+(e.key==="ArrowDown"?1:-1)+cand.length)%cand.length;[...opts.children].forEach((b,i)=>b.classList.toggle("on",i===on))}else if(e.key==="Enter"&&cand.length&&!opts.hidden){e.preventDefault();q.blur();choose(cand[Math.max(0,on)])}else if(e.key==="Escape")close()});
 opts.addEventListener("click",e=>{const b=e.target.closest("button");if(b)choose(cand[+b.dataset.i])});
