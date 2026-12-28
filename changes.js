@@ -6,8 +6,7 @@ const RULES=[
 ["Residential districts","R-1B and R-1C; R-1A, R-2 and R-3; R-4 for mobile home parks","R-1B and R-1C become Suburban Residential. R-1A, R-2 and R-3 become Neighborhood Residential. R-4 becomes Manufactured Home Park","§5.01, p. 101","§5.01, p. 87; consultant memo, p. 2"],
 ["Commercial districts","C-1 and C-5 are separate districts","Both are dropped. The memo says C-1 land becomes Village or Commuter Commercial, and C-5 land becomes Commuter Commercial","§5.01, p. 101","§5.01, p. 87; consultant memo, p. 2"],
 ["10 Mile Road and East Beltline overlays","Separate overlay districts","Dropped as districts. The memo says their special setback, landscaping and sign rules move elsewhere in the ordinance","§5.01, p. 101","Consultant memo, p. 2"],
-["Uses allowed only with special conditions","Their own category, with their own chapter","The category is dropped. Those uses become permitted uses with rules attached, or special land uses that need a hearing","Table of uses, p. 104","§6.02, p. 90; consultant memo, p. 2"],
-["Length","38 chapters, 340 pages","21 chapters, 267 pages","Consultant memo, p. 2","Consultant memo, p. 2"]]],
+["Uses allowed only with special conditions","Their own category, with their own chapter","The category is dropped. Those uses become permitted uses with rules attached, or special land uses that need a hearing","Table of uses, p. 104","§6.02, p. 90; consultant memo, p. 2"]]],
 ["Homes and housing types",[
 ["Accessory dwelling units (ADUs)","Allowed only in Mixed-Use Commercial","One per lot with a house in all residential districts except mobile home parks. Up to 864 sq ft (1,200 on more than 5 acres), no more than 60% of the main home’s floor area, and no more than 2 bedrooms","Table of uses, p. 104","Table 6.02.A, p. 91; §12.03, p. 155"],
 ["ADU owners and renters","No separate rules found","The owner must live in one of the two homes. No rentals shorter than 27 days. Township staff approve a sketch plan","—","§12.03, p. 156"],
@@ -55,13 +54,7 @@ const RULES=[
 ];
 /* district changes shown one after another on the page, and offered first in the selector: [today, proposed] */
 const CARDS=[
-["Land moving to a different kind of district",[["RE","SR"],["R-1B","NR"],["RP","RE"],["RP","SR"],["R-1A","SR"],["RE","RP"],["R-1A","RP"],["R-1C","NR"],["R-1B","VC"]]],
+["Land moving to a different kind of district",[["RE","SR"],["R-1B","NR"],["RP","RE"],["RP","SR"],["R-1A","SR"],["RE","RP"]]],
 ["Districts that get a new name and new rules",[["R-1B","SR"],["R-1C","SR"],["R-1A","NR"],["R-3","NR"],["R-2","NR"]]],
-["Districts that keep their name but get some new rules",[["RP","RP"],["RE","RE"],["VC","VC"]]]
-];
-/* shorter wording for the cards; the full rule is in the lookup table */
-const SHORT=[
-[pudC,"Only by rezoning, with a public hearing and mailed notice"],
-[DRAFT.RP.cluster,"Allowed on 10 acres or more: same number of homes, half the land kept open. No required hearing or mailed notice"],
-[DRAFT.RE.cluster,"Allowed on 3 acres or more, with up to 25% more homes. No required hearing or mailed notice"]
+["Districts that keep their name but get some new rules",[["RP","RP"],["RE","RE"]]]
 ];

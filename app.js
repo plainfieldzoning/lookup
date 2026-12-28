@@ -16,8 +16,8 @@ $("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboar
 /* the today | proposed table */
 function table(c,d){
   const a=TODAY[c]||{}, b=DRAFT[d]||{};
-  const rows=Object.keys(T).filter(k=>a[k]||b[k]).map(k=>{
-    const x=a[k]||"See the ordinance", y=b[k]||"See the draft";
+  const rows=Object.keys(T).filter(k=>a[k]&&b[k]).map(k=>{
+    const x=a[k], y=b[k];
     return `<tr><th scope="row">${T[k]}</th><td>${esc(x)}</td><td class="${x===y?"":"new"}">${x===y?"No change":esc(y)}</td></tr>`});
   const sameName=c===d;
   return `<table class="cmp"><caption>Highlighted cells are proposed changes.</caption><thead><tr><th>Topic</th><th>Today</th><th>Proposed</th></tr></thead><tbody><tr><th scope="row">District</th><td>${esc(label(c))}</td><td class="${sameName?"":"new"}">${sameName?"No change":esc(label(d))}</td></tr>${rows.join("")}</tbody></table>`;
@@ -40,34 +40,33 @@ function verdict(c,d){
     if(c==="R-1C")return["","New district name, and smaller lots with sewer.","The smallest lot with public sewer would drop from 20,000 to 11,700 sq ft."];
     return["","New district name, smaller lots and more housing types.",`The smallest lot for a house would be 5,000 sq ft.`];
   }
-  return["",`This land would be rezoned to ${to}.`,"The land would move to a different kind of district, with different rules."];
+  const m=MEANS[c+"|"+d];if(m)return["",...m];
+  return["",`This land would be rezoned to ${to}.`,"The housing rules below are only part of the picture. The draft ordinance lists what would be allowed."];
 }
 const TR={RP:0,RE:1,"R-1C":1.5,"R-1B":2,"R-1A":3,"R-2":3,"R-3":3};
 function planLine(b,edge,c){
   const f=b&15,k=b>>4&3,o=b>>6; if(!PLAN[f])return"";
   const t=k===1?["p1","In the plan: this denser zoning fits the Master Plan’s map."]:k===2?["p2","Not in the plan: this zoning is denser than the Master Plan’s map shows."]:k===3?["p3","In the plan, not proposed: the Master Plan’s map shows denser housing here than the draft allows."]:null;
-  return `<div class="plan ${t?t[0]:""}">${t?`<b>${t[1]}</b>`:""}2024 Master Plan category: ${esc(PLAN[f])}.${k===2&&TR[c]>f?" Today’s zoning is already denser than that category.":""}${o?` The plan also marked this general area for possible change to ${["","more housing types","mixed use","more housing types and mixed use"][o]}.`:""}${edge?" This spot is close to a line on the plan’s map, so tap a few spots around it.":""}</div>`;
+  return `<div class="plan ${t?t[0]:""}">${t?`<b>${t[1]}</b>`:""}2024 Master Plan category: ${esc(PLAN[f])}.${k===2&&TR[c]>f?" Today’s zoning is already denser than that category.":""}${o?` The plan also marked this general area for possible change to ${["","more housing types","mixed use","more housing types and mixed use"][o]}.`:""}${edge?" This spot is near a line on the plan’s map.":""}</div>`;
 }
 /* district changes, one after another, and the old/new rulebook table */
 const arrow=(c,d)=>c===d?`${NAMES[c]} (${c})`:`${label(c)} → ${label(d)}`;
-const brief=t=>{const m=SHORT.find(m=>m[0]===t);return m?m[1]:t};
-const cardRows=(c,d)=>Object.keys(T).filter(k=>k!=="adu"&&TODAY[c][k]&&DRAFT[d][k]&&TODAY[c][k]!==DRAFT[d][k]).map(k=>`<tr><th scope="row">${k==="multi"?T[k]:T[k].replace(/ for one house/,"")}</th><td>${esc(brief(TODAY[c][k]))}</td><td class="new">${esc(brief(DRAFT[d][k]))}</td></tr>`).join("");
-$("rules").innerHTML=RULES.map(([g,rows],i)=>`<details id="r${i}"${i&&innerWidth<861?"":" open"}><summary>${esc(g)}</summary><table class="cmp"><thead><tr><th>Topic</th><th>Today</th><th>Proposed</th></tr></thead><tbody>${rows.map(([t,a,b,x,y])=>`<tr><th scope="row">${esc(t)}<span class="src">Today: ${esc(x)}<br>Draft: ${esc(y)}</span></th><td>${esc(a)}</td><td class="${/^No change/.test(b)?"":"new"}">${esc(b)}</td></tr>`).join("")}</tbody></table></details>`).join("");
-$("rulesNav").onclick=e=>{const a=e.target.closest("a");if(a)$(a.hash.slice(1)).open=true};
-$("rulesNav").innerHTML=RULES.map(([g],i)=>`<a href="#r${i}">${esc(g)}</a>`).join("");
+$("rules").innerHTML=RULES.map(([g,rows],i)=>`<details id="r${i}"${i?"":" open"}><summary>${esc(g)}</summary><table class="cmp"><thead><tr><th>Topic</th><th>Today</th><th>Proposed</th></tr></thead><tbody>${rows.map(([t,a,b,x,y])=>`<tr><th scope="row">${esc(t)}<span class="src">Today: ${esc(x)}<br>Draft: ${esc(y)}</span></th><td>${esc(a)}</td><td class="${/^No change/.test(b)?"":"new"}">${esc(b)}</td></tr>`).join("")}</tbody></table></details>`).join("");
+$("srcBtn").onclick=e=>{const on=$("rules").classList.toggle("srcs");e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Hide page numbers":"Show page numbers"};
 const phone=()=>innerWidth<861, toResult=()=>{if(phone())$("result").scrollIntoView({behavior:"instant",block:"start"})}; /* instant on purpose: smooth scrolling sometimes never started after a tap */
 $("result").addEventListener("click",e=>{if(e.target.closest(".toMap"))$("mapcol").scrollIntoView({behavior:"instant",block:"start"})});
+const sayBtn=`<p><a class="cta" href="#comment">Send a comment by January 12</a></p>`;
 const backBtn=`<button class="toMap tog">↑ Back to the map</button>`;
 function render(title,c,d,unsure,near,plan,edge){
   let h=`${backBtn}<h2>${esc(title)}</h2>`;
   if(unsure)h+=`<div class="verdict"><b>Proposed: ${esc(label(d))}</b>We couldn’t read today’s district here with confidence. Check the current zoning map linked below, or tap a spot nearby.</div>`;
   else{const v=verdict(c,d);h+=`<div class="verdict ${v[0]}"><b>${v[1]}</b>${v[2]}</div>`;}
-  h+=planLine(plan,edge,unsure?"":c);
   const special=d==="PUD"||c==="PUD"||d==="MHP";
   if(!unsure&&!special)h+=table(c,d);
   if(special&&!unsure)h+=`<p><b>Today:</b> ${esc(label(c))}<br><b>Proposed:</b> ${esc(label(d))}</p>`;
-  h+=`<p class="small" style="margin-top:10px">${near?"This spot is close to a district boundary. Tap a few spots around it to be sure. ":""}Existing homes can generally stay. Under the draft, a legal lot smaller than a new minimum could generally still be used. Land along the Rogue River and its tributaries has larger minimums today and in the draft: generally 50,000 sq ft and 200 ft wide. For a firm answer, call the township at 616-364-1190.</p><p><a href="#comment" id="toSay">How to send a comment</a></p>`;
-  $("result").innerHTML=h; $("toSay").onclick=e=>{e.preventDefault();$("comment").scrollIntoView({behavior:"smooth"})};
+  h+=planLine(plan,edge,unsure?"":c);
+  h+=sayBtn+`<p class="small">${near?"This spot is close to a district boundary. Tap a few spots around it to be sure. ":""}Existing homes, and legal lots smaller than a new minimum, can generally stay. Lots along the Rogue River and its tributaries generally need 50,000 sq ft and 200 ft of width, today and under the draft. For a firm answer, call the township at 616-364-1190.</p>`;
+  $("result").innerHTML=h;
 }
 
 fetch("data.json").then(r=>r.json()).then(D=>{
@@ -118,7 +117,7 @@ const hl=$("hl"),sel=$("pick");let touched=false;
 function unlight(){hl.hidden=true;sel.value="";$("clear").hidden=true}
 function light(c,d){
   const want=D.pairs.findIndex(p=>p[0]===c&&p[1]===d)+1;hl.width=W;hl.height=H;
-  const g=hl.getContext("2d"),im=g.createImageData(W,H),o=new Uint32Array(im.data.buffer),N=W*H,DIM=0xc8ffffff,EDGE=0xff161a14;
+  const g=hl.getContext("2d"),im=g.createImageData(W,H),o=new Uint32Array(im.data.buffer),N=W*H,DIM=0xa8ffffff,EDGE=0xff161a14;
   const is=i=>px[i*4]===want&&px[i*4+1]<128;
   for(let i=0;i<N;i++)o[i]=!is(i)?DIM:i>=3*W&&i<N-3*W&&(!is(i-3)||!is(i+3)||!is(i-3*W)||!is(i+3*W))?EDGE:0;
   g.putImageData(im,0,0);hl.hidden=false;$("clear").hidden=false;
@@ -126,15 +125,15 @@ function light(c,d){
 function showPair(c,d,example){
   touched=true;pin=pd=null;if(plan)setMode(mode);fit();sel.value=c+"|"+d;light(c,d);
   const v=verdict(c,d),special=c==="PUD"||d==="PUD"||d==="MHP";
-  $("result").innerHTML=`${backBtn}${example?`<p class="eg">Example: the most land moving to a different kind of district</p>`:""}<h2>${esc(arrow(c,d))}</h2><p>About ${total(c,d)} acres, highlighted on the map.${example?" <b>Tap your own spot, search your street, or pick another change above the map.</b>":""}</p><div class="verdict ${v[0]}"><b>${v[1]}</b>${v[2]}</div>${special?"":table(c,d)}`;
+  $("result").innerHTML=`${example?`<p class="eg">Example only. Tap your property or search your street to see yours.</p>`:backBtn}<h2>${esc(arrow(c,d))}</h2><p>About ${total(c,d)} acres, highlighted on the map.</p><div class="verdict ${v[0]}"><b>${v[1]}</b>${v[2]}</div>${special?"":table(c,d)}${sayBtn}`;
 }
 const shown=new Set(CARDS.flatMap(([,l])=>l.map(p=>p.join("|"))));
-const opt=([c,d])=>`<option value="${c}|${d}">${esc(arrow(c,d))}, about ${total(c,d)} acres</option>`;
+const opt=([c,d])=>`<option value="${c}|${d}">${c===d?`${c}: ${esc(NAMES[c])}`:`${c} → ${d}: ${esc(NAMES[c])} to ${esc(NAMES[d])}`} (${total(c,d)} acres)</option>`;
 const other=[...new Set(D.regions.map(r=>r.from+"|"+r.to))].filter(k=>!shown.has(k)).map(k=>k.split("|")).filter(([c,d])=>D.regions.filter(r=>r.from===c&&r.to===d).reduce((s,r)=>s+r.acres,0)>=5).sort((a,b)=>+total(...b).replace(",","")-+total(...a).replace(",",""));
 sel.innerHTML=`<option value="">Choose a district change</option>`+CARDS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(opt).join("")}</optgroup>`).join("")+`<optgroup label="Other changes">${other.map(opt).join("")}</optgroup>`;
 sel.onchange=()=>{const[c,d]=sel.value.split("|");ready.then(()=>{if(d)showPair(c,d);else unlight()})};
 $("clear").onclick=()=>{unlight();apply()};
-$("cards").innerHTML=CARDS.map(([g,l])=>`<h3>${esc(g)}</h3><p class="small swipe">Swipe sideways to see all ${l.length}.</p><div class="cards" tabindex="0" role="group" aria-label="${esc(g)}">${l.map(([c,d])=>`<article><h4><i class="sw" style="background:${COL[c]}"></i>${esc(label(c))}${c===d?"":`<br><span aria-label="becomes">→</span> <i class="sw" style="background:${COL[d]}"></i>${esc(label(d))}`}</h4><p class="small">About ${total(c,d)} acres <button class="tog show" data-p="${c}|${d}">Show on the map</button></p><table class="cmp"><thead><tr><th>Topic</th><th>Today</th><th>Proposed</th></tr></thead><tbody>${cardRows(c,d)}</tbody></table></article>`).join("")}</div>`).join("");
+$("cards").innerHTML=CARDS.map(([g,l])=>`<h3>${esc(g)}</h3><div class="cards">${l.map(([c,d])=>{const v=verdict(c,d);return`<button class="show" data-p="${c}|${d}"><b><i class="sw" style="background:${COL[c]}"></i>${esc(label(c))}${c===d?"":` → <i class="sw" style="background:${COL[d]}"></i>&#8288;${esc(label(d))}`}</b><span>${v[1]} <span class="more">${v[2]}</span></span><em>${total(c,d)} acres · <u>See map and table</u></em></button>`}).join("")}</div>`).join("");
 $("cards").addEventListener("click",e=>{const b=e.target.closest(".show");if(!b)return;const[c,d]=b.dataset.p.split("|");ready.then(()=>{showPair(c,d);$("mapcol").scrollIntoView({behavior:"instant",block:"start"})})});
 /* street search */
 const S=D.streets.map(([n,l])=>({n,l,k:n.toLowerCase().replace(/ ne$/,"").replace(/[^a-z0-9 ]/g,""),s:slug(n)}));

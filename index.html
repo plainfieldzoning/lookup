@@ -46,7 +46,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,su
 #handle span{position:absolute;bottom:14px;background:#141a16;color:#fff;border-radius:6px;font:600 14px "Public Sans",sans-serif;padding:8px 10px;white-space:nowrap}
 .tag{position:absolute;top:10px;z-index:2;background:rgba(20,26,22,.88);color:#fff;font-size:14px;font-weight:600;padding:4px 8px;border-radius:5px;pointer-events:none}#tagL{left:10px}#tagR{right:10px}
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:8px 0 0}.sw{display:inline-block;width:.85em;height:.85em;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px solid rgba(0,0,0,.3)}
-.verdict{background:var(--hit);padding:14px 16px;border-radius:8px;margin:0 0 12px}.verdict b{display:block;font-size:19px;line-height:1.25;margin-bottom:4px}.verdict.same{background:var(--soft)}
+.verdict{background:var(--hit);padding:14px 16px;border-radius:8px;margin:0 0 12px}.verdict b{display:block;font-size:19px;line-height:1.25;margin-bottom:4px}.verdict b.in{display:inline;font-size:inherit}.verdict li:last-child{margin:0}.verdict.same{background:var(--soft)}
 table{border-collapse:collapse;width:100%;font-size:16px}caption{text-align:left;font-size:15px;color:var(--mute);padding-bottom:6px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:var(--band);color:var(--bandink);font-size:15px}
 tbody th{font-weight:600;width:27%}td.new{background:var(--hit);font-weight:600}
@@ -59,15 +59,16 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 #hl{position:absolute;left:0;top:0;pointer-events:none}#stage.mp #hl{display:none}
 #hint{position:absolute;z-index:2;left:50%;bottom:14px;transform:translateX(-50%);background:var(--acc);color:#141a16;font-weight:800;font-size:16px;padding:9px 14px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}#hint.off{display:none}
 .choose{margin:0 0 12px}.choose label{display:block;font-weight:600;margin-bottom:6px}.choose div{display:flex;gap:8px}.choose select{flex:1;text-overflow:ellipsis}.choose button{border:1px solid var(--line);white-space:nowrap}
+.srcs .src{display:block}.cta{display:inline-block;background:var(--band);color:var(--bandink);font-weight:600;text-decoration:none;padding:12px 18px;border-radius:8px;margin-top:14px}#result .plan{margin-top:14px}
 .toMap{display:none;margin-bottom:12px}.eg{font-weight:600;font-size:15px;color:var(--mute);margin:0 0 4px}
 .jump{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 0}.jump a{font-weight:600;padding:8px 0}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin:0 0 30px}.cards article{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
-h4{font-size:19px;line-height:1.35;margin:0 0 6px}#cards h3{font-size:21px;margin:26px 0 12px}#rules summary{font-size:21px;font-weight:800;min-height:56px}#rules details{padding-bottom:10px}.swipe{display:none}.cards article p{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.src{display:block;font-weight:400;font-size:13px;line-height:1.4;color:var(--mute);margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}.cards button{border:1px solid var(--line);text-align:left;font-weight:400;line-height:1.45;padding:14px 16px;display:flex;flex-direction:column;gap:4px}.cards button:hover{border-color:var(--ink)}.cards b{font-size:17px}.cards em{font-style:normal;font-size:15px;color:var(--mute);margin-top:auto}
+#cards h3{font-size:21px;margin:26px 0 12px}#rules summary{font-size:21px;font-weight:800;min-height:56px}#rules details{padding-bottom:10px}
+.src{display:none;font-weight:400;font-size:13px;line-height:1.4;color:var(--mute);margin-top:4px}
 #list tbody tr{cursor:pointer}#list td{padding:8px 6px}
 footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
-@media(max-width:860px){.toMap{display:inline-block}.swipe{display:block;margin:0 0 8px}.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin-right:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 10px 0}.cards article{flex:0 0 min(86%,440px);scroll-snap-align:start}.main,.two{grid-template-columns:minmax(0,1fr)}#view{height:min(440px,62svh)}}
-@media(max-width:600px){body{font-size:16px}table{font-size:15px}th,td{padding:8px 6px;overflow-wrap:anywhere;hyphens:auto}table{table-layout:fixed}
+@media(max-width:860px){.toMap{display:inline-block}.cards,.main,.two{grid-template-columns:minmax(0,1fr)}#view{height:min(440px,62svh)}}
+@media(max-width:600px){.cards .more{display:none}.cards{gap:8px}.cards button{padding:10px 14px}.bar{gap:6px}.bar button{padding:0 11px}.jump{gap:0 16px;margin-top:8px;font-size:15px}body{font-size:16px}table{font-size:15px}th,td{padding:8px 6px;overflow-wrap:anywhere;hyphens:auto}table{table-layout:fixed}
 /* phones: each topic on its own line, with Today and Proposed side by side under it */
 .cmp,.cmp thead,.cmp tbody,.cmp caption{display:block}.cmp tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .cmp thead th:first-child{display:none}.cmp tbody th{grid-column:1/-1;width:auto;border:0;padding:10px 6px 0}.cmp td{padding-top:4px}.cmp td.new{margin-top:4px}
@@ -77,45 +78,44 @@ footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
 <body>
 <header class="band"><div class="wrap">
 <h1>See what’s proposed for your street</h1>
-<p>Plainfield Charter Township has proposed a new zoning map and new zoning rules for the whole township. Look up a street to compare today’s rules with the proposal.</p>
+<p>Plainfield Charter Township has proposed new zoning for the whole township: what can be built, and where. Compare today’s rules with the proposal.</p>
 <div class="find"><label for="q">Find your street</label>
 <input id="q" type="search" autocomplete="off" placeholder="Try Belmont or Kroes" role="combobox" aria-expanded="false" aria-controls="opts"><div id="opts" role="listbox" hidden></div></div>
-<p class="head2"><b>Not final yet, but the Planning Commission is slated to vote January 26, 2027.</b> Send written comments by <b>January 12</b> to be in the Planning Commission’s packet. Made by residents, not an official township page.</p>
-<nav class="jump" aria-label="On this page"><a href="#districts">Changes by district</a><a href="#rulebook">Old and new rules compared</a><a href="#comment">How to comment</a></nav>
+<p class="head2"><b>Not final yet, but the Planning Commission is slated to vote January 26, 2027.</b> Send written comments by <b>January 12</b>. Made by residents, not the township.</p>
+<nav class="jump" aria-label="On this page"><a href="#districts">Changes by district</a><a href="#rulebook">Rule changes</a><a href="#comment">How to comment</a></nav>
 </div></header>
 
 <section class="band"><div class="wrap main">
 <div id="mapcol">
-<div class="choose"><label for="pick">See what would change, district by district</label><div><select id="pick"></select><button id="clear" hidden>Clear</button></div></div>
+<div class="choose"><label for="pick">Highlight a proposed change</label><div><select id="pick"></select><button id="clear" hidden>Clear</button></div></div>
 <div class="bar"><div class="seg" role="group" aria-label="Map view"><button id="mCur" aria-pressed="true">Today</button><button id="mDraft" aria-pressed="false">Proposed</button><button id="mSwipe" aria-pressed="false">Slider</button></div>
-<div class="seg" role="group" aria-label="Zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zFit">Whole map</button></div>
-<button id="tPlan" class="tog" aria-pressed="false">Compare with the Master Plan</button></div>
+<div class="seg" role="group" aria-label="Zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button></div></div>
 <div id="view"><div id="stage"><img id="imgCur" src="today.jpg" alt="Today’s zoning"><div id="right"><img id="imgDraft" src="proposed.jpg" alt="Proposed zoning"></div><img id="chg" src="outline.png" alt=""><img id="imgPlan" alt="" hidden><canvas id="hl" hidden></canvas></div>
 <div id="hint">Tap any spot to see its rules</div>
 <div id="pin" hidden></div><div class="tag" id="tagL">Today</div><div class="tag" id="tagR">Proposed</div>
 <div id="handle" role="slider" tabindex="0" aria-label="Compare today and proposed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span>◀ slide ▶</span></div></div>
 <p class="key" id="key"></p>
-<p class="small" style="margin-top:8px"><b>Tap any spot</b> to compare its rules today with the proposal. On a phone, use two fingers to move or zoom the map.</p>
-<p class="small" id="noteZone">Switch between <b>Today</b> and <b>Proposed</b>. Both maps use the same colors, so <b>where the color changes, the zoning would change</b>. Some rules would change within a color too, so check the table. We redrew them because the township’s two maps use different colors for similar districts. White stripes mean today’s zoning was hard to read. The <a href="#docs">original maps</a> are linked below.</p>
-<p class="small" id="notePlan" hidden>The Master Plan is the township’s 2024 long-range guide. It says its map is a guide, that the marked areas are not a mandate, and that they don’t limit other changes. So “not in the plan” doesn’t mean a change isn’t allowed. On about two-thirds of the striped red land, today’s zoning is already denser than the plan’s map shows. Uncolored land isn’t getting denser zoning, or can’t be compared, such as planned developments and business land. Areas are approximate.</p>
+<div class="bar" style="margin:12px 0"><button id="zFit" class="tog">Whole map</button><button id="tPlan" class="tog" aria-pressed="false">Compare with the Master Plan</button></div>
+<details id="noteZone"><summary>How to use this map</summary><ul class="small"><li>Tap a spot to compare its rules. On a phone, use two fingers to move or zoom.</li><li>Switch between <b>Today</b> and <b>Proposed</b>. Where the color changes, the zoning would change. Some rules would change within a color too.</li><li>White stripes mean today’s zoning was hard to read.</li><li>We redrew the township’s maps in matching colors. The <a href="#docs">originals</a> are linked below.</li></ul></details>
+<p class="small" id="notePlan" hidden>The Master Plan is the township’s 2024 long-range guide, not a mandate, and it doesn’t limit other changes. So “not in the plan” doesn’t mean a change isn’t allowed. On about two-thirds of the striped red land, today’s zoning is already denser than the plan’s map shows. Uncolored land isn’t getting denser zoning or can’t be compared. Areas are approximate.</p>
 </div>
 <div id="result" aria-live="polite"></div>
 </div></section>
 
 <section class="band alt" id="districts"><div class="wrap"><h2>What would change in each district</h2>
-<p>Scroll through the main housing rules that would change. Each table shows only what’s different. Not sure which district you’re in? Tap your spot on the map above.</p>
-<div class="verdict"><b>In almost every residential district</b>Homeowners could add one accessory dwelling unit (ADU), such as a backyard or in-law unit. Today they’re allowed only in Mixed-Use Commercial. The owner must live in one of the two homes, and the lot usually has to meet the district’s minimum size.</div>
+<p>A district is a zone with its own rules. Pick a change to see it on the map with a full table, or <a href="#mapcol">tap your property</a>.</p>
+<div class="verdict"><b>Two changes reach across many districts</b><ul><li><b class="in">Backyard and in-law units:</b> in almost every residential district, homeowners who live on site could add one accessory dwelling unit (ADU). Today, ADUs are allowed only in Mixed-Use Commercial.</li><li><b class="in">Clustered homes:</b> in Rural Estate and Suburban Residential, developers could group homes on smaller lots, with up to 25% more homes. No public hearing or mailed notice would be required, but the Planning Commission would review the plans. Sites need public water and sewer, or an agreement to connect later.</li></ul></div>
 <div id="cards"></div>
-<p class="small">Acres are our estimates from the maps. Smaller changes, and land moving to industrial, office or planned development, are in the selector above the map and the full list near the end of this page. Mobile home parks would get a new district name with the same purpose. Existing homes can generally stay.</p>
+<p class="small">Acres are our estimates. Smaller changes are in the list above the map. Mobile home parks would only get a new district name. Existing homes can generally stay.</p>
 </div></section>
 
 <section class="band say" id="comment"><div class="wrap two">
 <div><h2>For it, against it, or just have questions? Speak up.</h2>
-<div class="dates"><div><span class="date">Tue, Jan 12</span>Get written comments in by this date to be in the Planning Commission’s meeting packet, according to township staff.</div>
-<div><span class="date">Tue, Jan 26</span>The Planning Commission is slated to vote on recommending it to the Township Board. The public hearing was held December 8. Meetings usually include a public comment period, but send your comments in writing to be sure they’re considered. The written record stays open until this meeting. Check the township’s agenda for the time.</div>
+<div class="dates"><div><span class="date">Tue, Jan 12</span>Written comments are due to be in the Planning Commission’s meeting packet, according to township staff.</div>
+<div><span class="date">Tue, Jan 26</span>The Planning Commission is slated to vote on its recommendation to the Township Board. The public hearing was December 8, but written comments are accepted until this meeting. There’s usually time to speak, but writing is the surest way to be considered. Check the township’s agenda for the time.</div>
 <div><span class="date">After that</span>The Township Board makes the final decision. That date isn’t set yet.</div></div></div>
 <div><h3>Where to send a comment</h3>
-<p><b>Peter Elam, Senior Planner</b><br><a href="mailto:elamp@plainfieldmi.org">elamp@plainfieldmi.org</a> <button id="copy">Copy email</button><br>616-364-1190<br>6161 Belmont Ave NE, Belmont, MI 49306</p>
+<p><b>Peter Elam, Senior Planner</b><br><a href="mailto:elamp@plainfieldmi.org?subject=Comment%20on%20the%20proposed%20zoning%20for%20the%20Planning%20Commission">elamp@plainfieldmi.org</a> <button id="copy">Copy email</button><br>616-364-1190<br>6161 Belmont Ave NE, Belmont, MI 49306</p>
 <h3>What to include</h3><ul><li>Your name and street</li><li>Whether you support it, oppose it, or have a question</li><li>The part that matters to you, such as lot size, duplexes or a specific area</li><li>A request that it go to the Planning Commission</li></ul><p class="small" style="margin-top:10px">Comments sent to the township can become public, so leave out anything private.</p></div>
 </div></section>
 
@@ -125,9 +125,9 @@ footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
 </div><p class="small" style="margin-top:14px">A zoning change doesn’t build anything or make anyone sell or divide land. It changes what an owner could ask to do later. Private rules, such as HOA covenants, still apply.</p></div></section>
 
 <section class="band" id="rulebook"><div class="wrap"><h2>Old and new rules compared</h2>
-<p>The draft would replace the whole zoning ordinance. We haven’t found a township version with the changes marked, so residents compared the two. These are the main differences we found, not every one. We didn’t compare signs, parking, landscaping, lighting or stormwater rules in detail.</p>
-<p>For lot sizes in each district, see <a href="#districts">changes by district</a>. Page numbers are PDF pages in the <a href="#docs">township’s documents</a>.</p>
-<nav class="jump" id="rulesNav" aria-label="Rule topics"></nav><div id="rules"></div></div></section>
+<p>The draft would replace the whole zoning ordinance. We haven’t found a township version with the changes marked, so residents compared the two. These are the main differences, not all of them: signs, parking, landscaping, lighting and stormwater weren’t compared in detail.</p>
+<p><button id="srcBtn" class="tog" aria-pressed="false">Show page numbers</button></p>
+<div id="rules"></div></div></section>
 
 <section class="band alt"><div class="wrap two">
 <div><h2>Read the township’s documents</h2><ul id="docs"></ul></div>
