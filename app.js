@@ -54,7 +54,9 @@ function planLine(b,edge,c){
 /* district changes, one after another, and the old/new rulebook table */
 const arrow=(c,d)=>c===d?`${NAMES[c]} (${c})`:`${label(c)} → ${label(d)}`;
 $("rules").innerHTML=RULES.map(([g,rows],i)=>`<details id="r${i}"${i?"":" open"}><summary>${esc(g)}</summary><table class="cmp"><thead><tr><th>Topic</th><th>Today</th><th>Proposed</th></tr></thead><tbody>${rows.map(([t,a,b,x,y])=>`<tr><th scope="row">${esc(t)}<span class="src">Today: ${esc(x)}<br>Draft: ${esc(y)}</span></th><td>${esc(a)}</td><td class="${/^No change/.test(b)?"":"new"}">${esc(b)}</td></tr>`).join("")}</tbody></table></details>`).join("");
-$("srcBtn").onclick=e=>{const on=$("rules").classList.toggle("srcs");e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Hide page numbers":"Show page numbers"};
+/* DOCS order is set in rules.js: 1 draft ordinance, 2 memo, 5 current ordinance */
+{const l=(i,t)=>`<a href="${DOCS[i][1]}" target="_blank" rel="noopener">${t}</a>`;$("srcDocs").innerHTML=`Page numbers refer to these PDFs. <b>Today:</b> ${l(5,"current ordinance, May 2025")}. <b>Draft:</b> ${l(1,"draft ordinance, December 3, 2026")}. <b>Memo:</b> ${l(2,"consultant’s memo, December 2, 2026")} (downloads).`}
+$("srcBtn").onclick=e=>{const on=$("rules").classList.toggle("srcs");$("srcDocs").hidden=!on;e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Hide page numbers":"Show page numbers"};
 /* nothing is selected at first: the results area says how to start (also after Clear) */
 const START=$("result").innerHTML,start=()=>{$("result").innerHTML=START};
 const phone=()=>innerWidth<861, toResult=()=>{if(phone())$("result").scrollIntoView({behavior:"instant",block:"start"})}; /* instant on purpose: smooth scrolling sometimes never started after a tap */
