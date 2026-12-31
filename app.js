@@ -53,7 +53,7 @@ function planLine(b,edge,c){
 }
 /* district changes, one after another, and the old/new rulebook table */
 const arrow=(c,d)=>c===d?`${NAMES[c]} (${c})`:`${label(c)} → ${label(d)}`;
-$("rules").innerHTML=RULES.map(([g,rows],i)=>`<details id="r${i}"${i?"":" open"}><summary>${esc(g)}</summary><table class="cmp"><thead><tr><th>Topic</th><th>Today</th><th>Proposed</th></tr></thead><tbody>${rows.map(([t,a,b,x,y])=>`<tr><th scope="row">${esc(t)}<span class="src">Today: ${esc(x)}<br>Draft: ${esc(y)}</span></th><td>${esc(a)}</td><td class="${/^No change/.test(b)?"":"new"}">${esc(b)}</td></tr>`).join("")}</tbody></table></details>`).join("");
+$("rules").innerHTML=RULES.map(([g,rows],i)=>`<details id="r${i}"${i===1?" open":""}><summary>${esc(g)}</summary><table class="cmp"><thead><tr><th>Topic</th><th>Today</th><th>Proposed</th></tr></thead><tbody>${rows.map(([t,a,b,x,y])=>`<tr><th scope="row">${esc(t)}<span class="src">Today: ${esc(x)}<br>Draft: ${esc(y)}</span></th><td>${esc(a)}</td><td class="${/^No change/.test(b)?"":"new"}">${esc(b)}</td></tr>`).join("")}</tbody></table></details>`).join("");
 /* DOCS order is set in rules.js: 1 draft ordinance, 2 memo, 5 current ordinance */
 {const l=(i,t)=>`<a href="${DOCS[i][1]}" target="_blank" rel="noopener">${t}</a>`;$("srcDocs").innerHTML=`Page numbers refer to these PDFs. <b>Today:</b> ${l(5,"current ordinance, May 2025")}. <b>Draft:</b> ${l(1,"draft ordinance, December 3, 2026")}. <b>Memo:</b> ${l(2,"consultant’s memo, December 2, 2026")} (downloads).`}
 $("srcBtn").onclick=e=>{const on=$("rules").classList.toggle("srcs");$("srcDocs").hidden=!on;e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Hide page numbers":"Show page numbers"};
@@ -70,7 +70,7 @@ const brief=(t,x)=>{$("ans").hidden=!t;$("ans").innerHTML=t?`<b>${esc(t.replace(
 function render(title,c,d,unsure,near,plan,edge){
   brief(title,unsure?`Proposed: ${esc(label(d))}.`:verdict(c,d)[1]);
   let h=`${backBtn}<h2>${esc(title)}</h2>`;
-  if(unsure)h+=`<div class="verdict"><b>Proposed: ${esc(label(d))}</b>We couldn’t read today’s district here with confidence. Check the current zoning map linked below, or tap a spot nearby.</div>`;
+  if(unsure)h+=`<div class="verdict"><b>Proposed: ${esc(label(d))}</b>We couldn’t read today’s district here with confidence. Check the current zoning map linked below, or click or tap a spot nearby.</div>`;
   else{const v=verdict(c,d);h+=`<div class="verdict ${v[0]}"><b>${v[1]}</b>${v[2]}</div>`;}
   const special=d==="PUD"||c==="PUD"||d==="MHP";
   if(!unsure&&!special)h+=table(c,d);
@@ -119,7 +119,7 @@ const uns=(x,y)=>px[(Math.round(y)*W+Math.round(x))*4+1]>127;
 function nearest(x,y,max=9){if(at(x,y))return[x,y];for(let r=1;r<=max;r++){let b=null,bd=1e9;for(let i=-r;i<=r;i++)for(const[u,v]of[[i,-r],[i,r],[-r,i],[r,i]])if(at(x+u,y+v)){const d=u*u+v*v;if(d<bd){bd=d;b=[x+u,y+v]}}if(b)return b}return null}
 function spot(x,y,title){
   unlight();$("hint").hidden=true;const p=nearest(x,y);pin=[x,y];{const e=p&&D.pairs[at(p[0],p[1])-1];pd=e?[e[0],e[1],uns(p[0],p[1])]:null}apply();
-  if(!p){brief("No zoning here.","Tap a nearby property.");$("result").innerHTML=`${backBtn}<h2>No zoning here</h2><p>That spot is a road, water or outside the township. <a href="#mapcol" class="lnk">Tap a nearby property on the map</a>.</p>`;return}
+  if(!p){brief("No zoning here.","Click or tap a nearby property.");$("result").innerHTML=`${backBtn}<h2>No zoning here</h2><p>That spot is a road, water or outside the township. <a href="#mapcol" class="lnk">Click or tap a nearby property on the map</a>.</p>`;return}
   const k=at(p[0],p[1]),[c,d]=D.pairs[k-1];let near=false;
   for(let a=0;a<8;a++){const q=at(p[0]+3*Math.cos(a*Math.PI/4),p[1]+3*Math.sin(a*Math.PI/4));if(q&&q!==k)near=true}
   const pl=(x,y)=>px[(Math.round(y)*W+Math.round(x))*4+2],b=pl(p[0],p[1]);let edge=false;
@@ -148,7 +148,7 @@ const other=[...new Set(D.regions.map(r=>r.from+"|"+r.to))].filter(k=>!shown.has
 sel.innerHTML=`<option value="">Choose a district change</option>`+CARDS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(opt).join("")}</optgroup>`).join("")+`<optgroup label="Other changes">${other.map(opt).join("")}</optgroup>`;
 sel.onchange=()=>{const[c,d]=sel.value.split("|");ready.then(()=>{if(d){showPair(c,d);if(phone())toMap()}else{unlight();start()}})};
 $("clear").onclick=()=>{unlight();start();apply()};
-$("cards").innerHTML=CARDS.map(([g,l])=>`<h3>${esc(g)}</h3><div class="cards">${l.map(([c,d])=>{const v=verdict(c,d);return`<button class="show" data-p="${c}|${d}"><b><i class="sw" style="background:${COL[c]}"></i>${esc(label(c))}${c===d?"":` → <i class="sw" style="background:${COL[d]}"></i>&#8288;${esc(label(d))}`}</b><span>${v[1]} <span class="more">${v[2]}</span></span><em>${total(c,d)} acres · <u>See map and table</u></em></button>`}).join("")}</div>`).join("");
+$("cards").innerHTML=CARDS.map(([g,l])=>`<h3>${esc(g)}</h3><div class="cards">${l.map(([c,d])=>{const v=verdict(c,d);return`<button class="show" data-p="${c}|${d}"><b>${v[1]}</b><span><i class="sw" style="background:${COL[c]}"></i>${esc(label(c))}${c===d?"":` → <i class="sw" style="background:${COL[d]}"></i>&#8288;${esc(label(d))}`}</span><span class="more">${v[2]}</span><em>${total(c,d)} acres · <u>See map and table</u></em></button>`}).join("")}</div>`).join("");
 $("cards").addEventListener("click",e=>{const b=e.target.closest(".show");if(!b)return;const[c,d]=b.dataset.p.split("|");ready.then(()=>{showPair(c,d);toMap()})});
 /* street search */
 const LONG={dr:"drive",ct:"court",av:"avenue",ave:"avenue",st:"street",ln:"lane",rd:"road",trl:"trail",tr:"trail",blvd:"boulevard",pl:"place",pkwy:"parkway",cir:"circle",ter:"terrace",hwy:"highway",blf:"bluff",rdg:"ridge",crk:"creek",vw:"view",hl:"hill",lk:"lake",pt:"point",pte:"pointe"},DIR={n:"north",s:"south",e:"east",w:"west"},NUM={4:"four",5:"five",6:"six",7:"seven",9:"nine",10:"ten"};
@@ -167,7 +167,7 @@ function findStreets(t){
   /* extra words, such as a city or a "Dr" the map leaves out: drop them from the end until a whole street name is left */
   let cut="";for(let i=w.length-1;i>0&&!cut;i--){const c=w.slice(0,i).join("");if(S.some(s=>s.ks.some(k=>k.all===c||k.core===c)))cut=c}
   const rank=k=>k.all===z||k.core===z?0:k.all.startsWith(z)?1:half!==z&&k.all.startsWith(half)?3:k.from.some(f=>f.startsWith(z))?2:cut&&(k.all===cut||k.core===cut)?3:z.length>2&&k.all.includes(z)?4:9;
-  return S.map(s=>({s,r:Math.min(...s.ks.map(rank))})).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||(b.s.t===w.join(" "))-(a.s.t===w.join(" "))||a.s.n.localeCompare(b.s.n)).slice(0,7).map(o=>o.s);
+  return S.map(s=>({s,r:Math.min(...s.ks.map(rank))})).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||(b.s.t===w.join(" "))-(a.s.t===w.join(" "))||(a.r===0?b.s.l.length-a.s.l.length:0)||a.s.n.localeCompare(b.s.n)).slice(0,7).map(o=>o.s);
 }
 function pickStreet(s,hash=true){
   $("q").value=s.n;close();if(hash)history.replaceState(null,"","#"+s.s);
@@ -175,24 +175,24 @@ function pickStreet(s,hash=true){
   for(const lab of s.l)for(const[x,y]of lab)for(let dx=-9;dx<=9;dx+=3)for(let dy=-9;dy<=9;dy+=3){const k=at(x+dx,y+dy);if(!k)continue;const u=uns(x+dx,y+dy);const e=tally.get(k)||{k,n:0,x:0,y:0,u:0,m:1e9};e.n++;if(u)e.u++;const m=dx*dx+dy*dy+(u?500:0);if(m<e.m&&m>40){e.m=m;e.x=x+dx;e.y=y+dy}tally.set(k,e)}
   const all=[...tally.values()],tot=all.reduce((a,e)=>a+e.n,0),list=all.filter(e=>e.n/tot>.08&&e.m<1e9).sort((a,b)=>b.n-a.n).slice(0,5);
   const f=s.l[0][Math.floor(s.l[0].length/2)];
-  if(!list.length){brief(s.n,"Tap your property to see its zoning.");unlight();center(f[0],f[1],1.3);pin=null;apply();$("result").innerHTML=`${backBtn}<h2>${esc(s.n)}</h2><p><a href="#mapcol" class="lnk">Click your property on the map</a> to see its zoning.</p>`;return}
-  const go=e=>{center(e.x,e.y,1.3);spot(e.x,e.y,"Near "+s.n);if(list.length>1)$("ans").innerHTML+=` <span>This is 1 of ${list.length} zoning areas around this street.</span>`;const add=document.createElement("div");
-    add.innerHTML=(list.length>1?`<p><b>There is more than one zoning area around this street.</b> Pick one, or <a href="#mapcol" class="lnk">click your property on the map</a>:</p><div class="picks">${list.map((o,i)=>{const[c,d]=D.pairs[o.k-1];return`<button data-i="${i}" aria-pressed="${o===e}">${o.u/o.n>.5?`<b>Today’s zoning is hard to read here.</b><small>Proposed: ${esc(label(d))}</small>`:`<b>${verdict(c,d)[1]}</b><small>${esc(arrow(c,d))}</small>`}</button>`}).join("")}</div>`:`<p>This is the zoning around the street’s label on the map. <a href="#mapcol" class="lnk">Click your property on the map</a> to be sure.</p>`);
+  if(!list.length){brief(s.n,"Click or tap your property to see its zoning.");unlight();center(f[0],f[1],1.3);pin=null;apply();$("result").innerHTML=`${backBtn}<h2>${esc(s.n)}</h2><p><a href="#mapcol" class="lnk">Click or tap your property on the map</a> to see its zoning.</p>`;return}
+  const go=e=>{center(e.x,e.y,1.3);spot(e.x,e.y,"Near "+s.n);if(list.length>1)$("ans").innerHTML+=` <span><b>This street has ${list.length} zoning areas.</b> Click or tap your property to be sure.</span>`;const add=document.createElement("div");
+    add.innerHTML=(list.length>1?`<p><b>There is more than one zoning area around this street.</b> Pick one, or <a href="#mapcol" class="lnk">click or tap your property on the map</a>:</p><div class="picks">${list.map((o,i)=>{const[c,d]=D.pairs[o.k-1];return`<button data-i="${i}" aria-pressed="${o===e}">${o.u/o.n>.5?`<b>Today’s zoning is hard to read here.</b><small>Proposed: ${esc(label(d))}</small>`:`<b>${verdict(c,d)[1]}</b><small>${esc(arrow(c,d))}</small>`}</button>`}).join("")}</div>`:`<p>This is the zoning around the street’s label on the map. <a href="#mapcol" class="lnk">Click or tap your property on the map</a> to be sure.</p>`);
     $("result").querySelector("h2").after(add);add.querySelectorAll("button").forEach(b=>b.onclick=()=>go(list[+b.dataset.i]))};
   go(list[0]);
 }
 const q=$("q"),opts=$("opts");let cand=[],on=-1;
-const close=()=>{opts.hidden=true;q.setAttribute("aria-expanded","false");on=-1};
+const close=()=>{opts.hidden=true;q.setAttribute("aria-expanded","false");q.removeAttribute("aria-activedescendant");on=-1};
 function suggest(){
   cand=findStreets(q.value);
   if(!cand.length&&!/[a-z]/i.test(q.value)){close();return}
-  opts.innerHTML=cand.length?cand.map((s,i)=>`<button role="option" data-i="${i}">${esc(s.n)}</button>`).join(""):`<p>No match. Try just the street name, or <a href="#mapcol" class="lnk">click your property on the map</a>.</p>`;
-  opts.hidden=false;q.setAttribute("aria-expanded","true");on=-1;
+  opts.innerHTML=cand.length?cand.map((s,i)=>`<button role="option" id="opt${i}" aria-selected="false" tabindex="-1" data-i="${i}">${esc(s.n)}</button>`).join(""):`<p>No match. Try just the street name, or <a href="#mapcol" class="lnk">click or tap your property on the map</a>.</p>`;
+  opts.hidden=false;q.setAttribute("aria-expanded","true");q.removeAttribute("aria-activedescendant");on=-1;
 }
 /* on phones a search stops at the map, with the street pinned; the button under the map leads to the rules */
 const choose=s=>{q.blur();ready.then(()=>{pickStreet(s);if(phone())toMap()})};
 q.addEventListener("input",suggest);q.addEventListener("focus",()=>q.select());
-q.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(opts.hidden||!cand.length)return;e.preventDefault();on=(on+(e.key==="ArrowDown"?1:-1)+cand.length)%cand.length;[...opts.children].forEach((b,i)=>b.classList.toggle("on",i===on))}else if(e.key==="Enter"&&cand.length&&!opts.hidden){e.preventDefault();q.blur();choose(cand[Math.max(0,on)])}else if(e.key==="Escape")close()});
+q.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(opts.hidden||!cand.length)return;e.preventDefault();on=(on+(e.key==="ArrowDown"?1:-1)+cand.length)%cand.length;[...opts.children].forEach((b,i)=>{b.classList.toggle("on",i===on);b.setAttribute("aria-selected",i===on)});q.setAttribute("aria-activedescendant","opt"+on)}else if(e.key==="Enter"&&cand.length&&!opts.hidden){e.preventDefault();q.blur();choose(cand[Math.max(0,on)])}else if(e.key==="Escape")close()});
 opts.addEventListener("click",e=>{const b=e.target.closest("button");if(b)choose(cand[+b.dataset.i])});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".find"))close()});
 

@@ -2,24 +2,25 @@
 const NAMES={RP:"Rural Preservation",RE:"Rural Estate",SR:"Suburban Residential",NR:"Neighborhood Residential",MHP:"Manufactured Home Park",PUD:"Planned Unit Development",LI:"Light Industrial",I:"Industrial",VC:"Village Commercial",CC:"Commuter Commercial",MXU:"Mixed-Use Commercial",O:"Office","R-1A":"Residential","R-1B":"Residential","R-1C":"Residential","R-2":"Two-family Residential","R-3":"Multi-family Residential","R-4":"Mobile home park","C-1":"Commercial","C-5":"Freeway Commercial"};
 const T={lot:"Smallest lot for one house",width:"Narrowest lot",duplex:"Duplexes",multi:"Buildings with 3 or more homes",adu:"Backyard or in-law unit (accessory dwelling unit, or ADU)",cluster:"Homes clustered on smaller lots",height:"Tallest building"};
 const pudC="Only by rezoning, with mailed notice, public hearings and a Township Board vote";
-const no="Not allowed", oneFam={duplex:no,multi:no,adu:no,cluster:pudC};
+const h35="35 ft or 2½ stories";
+const no="Not allowed", oneFam={duplex:no,multi:no,adu:no,cluster:pudC,height:h35};
 const TODAY={
 RP:{lot:"120,000 sq ft (about 2¾ acres); 40,000 for lots created before January 6, 2000",width:"200 ft",...oneFam},
 RE:{lot:"1 acre (43,560 sq ft)",width:"150 ft",...oneFam},
 "R-1A":{lot:"8,000 sq ft (under ⅕ acre) with public water and sewer; 10,000 without",width:"80 ft with water and sewer",...oneFam},
 "R-1B":{lot:"11,700 sq ft (about ¼ acre) with public water and sewer; 13,000 without",width:"90 ft with water and sewer; 100 ft without",...oneFam},
-"R-1C":{lot:"20,000 sq ft (about ½ acre) with public water and sewer; 40,000 without",width:"100 ft",...oneFam},
-"R-2":{lot:"11,700 sq ft (about ¼ acre) with public water and sewer; 13,000 without",width:"90 ft with water and sewer; 100 ft without",duplex:"Allowed on lots of 17,550 sq ft or more",multi:no,adu:no,cluster:pudC},
-"R-3":{lot:"11,700 sq ft (about ¼ acre) with public water and sewer; 13,000 without",width:"90 ft with water and sewer; 100 ft without",duplex:"Allowed",multi:"Allowed on 30,000 sq ft or more, with 4,400 sq ft per home",adu:no,cluster:pudC},
+"R-1C":{lot:"20,000 sq ft (about ½ acre) with public water and sewer; 40,000 without",width:"100 ft",...oneFam,height:"35 ft"},
+"R-2":{lot:"11,700 sq ft (about ¼ acre) with public water and sewer; 13,000 without",width:"90 ft with water and sewer; 100 ft without",duplex:"Allowed on lots of 17,550 sq ft or more",multi:no,adu:no,cluster:pudC,height:"35 ft or 3 stories"},
+"R-3":{lot:"11,700 sq ft (about ¼ acre) with public water and sewer; 13,000 without",width:"90 ft with water and sewer; 100 ft without",duplex:"Allowed",multi:"Allowed on 30,000 sq ft or more, with 4,400 sq ft per home",adu:no,cluster:pudC,height:"Houses and duplexes: 35 ft. Buildings with 3 or more homes: 40 ft or 3 stories"},
 "C-1":{multi:no,height:"30 ft / 2 stories"},VC:{multi:"Only as apartments above a business",height:"30 ft / 2 stories"},"C-5":{multi:no,height:"Up to 72 ft / 6 stories"},CC:{multi:no,height:"50 ft"},
 MXU:{multi:"Allowed",height:"60 ft; up to 80 with bonuses or 100 with special approval"},O:{multi:no},LI:{multi:no},I:{multi:no}};
 const rcd="Allowed on 3 acres or more, with up to 25% more homes. Planning Commission review, but no required hearing or mailed notice";
 const adu="One per house, if the owner lives on site. Up to 864 sq ft (1,200 on more than 5 acres). The lot usually must meet the district’s minimum size";
 const DRAFT={
-RP:{lot:"120,000 sq ft (about 2¾ acres)",width:"200 ft",duplex:"Only in open-space developments",multi:no,adu,cluster:"Allowed on 10 acres or more, with no extra homes and half the land kept open. Planning Commission review, but no required hearing or mailed notice"},
-RE:{lot:"40,000 sq ft (just under 1 acre)",width:"100 ft",duplex:"Only in cluster or open-space developments",multi:no,adu,cluster:rcd+". Needs public water and sewer, or an agreement to connect later"},
-SR:{lot:"11,700 sq ft (about ¼ acre) with public sewer; 40,000 (just under 1 acre) without",width:"90 ft",duplex:"Allowed on corner lots at least 100 ft wide, with 11,700 sq ft or more",multi:"Only townhomes (up to 4 per building) in cluster developments",adu,cluster:rcd+". Needs public water and sewer, or an agreement to connect later"},
-NR:{lot:"5,000 sq ft (about ⅛ acre)",width:"50 ft",duplex:"Allowed on lots of 5,000 sq ft or more",multi:"3–4 homes on corner lots of 8,000 sq ft; 5 or more on 30,000 sq ft, with 4,400 sq ft per home",adu,cluster:pudC},
+RP:{lot:"120,000 sq ft (about 2¾ acres)",width:"200 ft",duplex:"Only in open-space developments",multi:no,adu,cluster:"Allowed on 10 acres or more, with no extra homes and half the land kept open. Planning Commission review, but no required hearing or mailed notice",height:h35},
+RE:{lot:"40,000 sq ft (just under 1 acre)",width:"100 ft",duplex:"Only in cluster or open-space developments",multi:no,adu,cluster:rcd+". Needs public water and sewer, or an agreement to connect later",height:h35},
+SR:{lot:"11,700 sq ft (about ¼ acre) with public sewer; 40,000 (just under 1 acre) without",width:"90 ft",duplex:"Allowed on corner lots at least 100 ft wide, with 11,700 sq ft or more",multi:"Only townhomes (up to 4 per building) in cluster developments",adu,cluster:rcd+". Needs public water and sewer, or an agreement to connect later",height:h35},
+NR:{lot:"5,000 sq ft (about ⅛ acre)",width:"50 ft",duplex:"Allowed on lots of 5,000 sq ft or more",multi:"3–4 homes on corner lots of 8,000 sq ft; 5 or more on 30,000 sq ft, with 4,400 sq ft per home",adu,cluster:pudC,height:"Houses and duplexes: 35 ft or 2½ stories. Buildings with 3 or more homes: 45 ft or 3 stories"},
 VC:{multi:"Allowed",height:"35 ft / 3 stories"},CC:{multi:no,height:"50 ft"},MXU:{multi:"Allowed",height:"60 ft; up to 80 with bonuses or 100 with special approval"},O:{multi:no},LI:{multi:no},I:{multi:no}};
 /* one color scale for both maps; keep in step with scripts/mc_web2_shared.py */
 const SCALE=[["#6fa65a","2¾-acre min. lots",["RP"]],["#b5d88a","1-acre min. lots",["RE"]],["#f1f2a8","About ½-acre min. lots with sewer",["R-1C"]],["#ffdf5e","About ¼-acre min. lots with sewer",["R-1B","SR"]],["#f39a35","Smaller lots, duplexes or apartments",["R-1A","R-2","R-3","NR"]],["#ab7645","Mobile home parks",["R-4","MHP"]],["#cbaae6","Planned developments",["PUD"]],["#6ba6dd","Business and mixed use",["C-1","C-5","VC","CC","MXU","O"]],["#b3b3b3","Industrial",["LI","I"]]];

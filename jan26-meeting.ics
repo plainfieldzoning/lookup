@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Plainfield zoning lookup//EN
+BEGIN:VEVENT
+UID:jan26-2027-pc@plainfieldzoning.github.io
+DTSTAMP:20261231T220000Z
+DTSTART:20270126T233000Z
+DTEND:20270127T013000Z
+SUMMARY:Plainfield Township Planning Commission: zoning vote
+LOCATION:6161 Belmont Ave NE\, Belmont\, MI 49306
+DESCRIPTION:The Planning Commission is slated to vote on the
+  proposed zoning. Check the township calendar for the time and
+  agenda before you go: 
+ https://plainfieldchartertwpmi.portal.civicclerk.com
+END:VEVENT
+END:VCALENDAR

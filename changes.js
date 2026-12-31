@@ -13,6 +13,7 @@ const RULES=[
 ["Duplexes","Only in R-2 and R-3","Any Neighborhood Residential lot of 5,000 sq ft; corner lots in Suburban Residential; and some cluster or open-space developments","Table of uses, p. 105","Table 6.02.A, p. 91; Table 6.03.B, p. 92; §12.04, p. 156"],
 ["Buildings with 3 or 4 homes","Treated as apartments: only in R-3 and Mixed-Use Commercial","Neighborhood Residential corner lots of 8,000 sq ft. Also Village and Mixed-Use Commercial","Table of uses, p. 105","Table 6.03.B, p. 92; §12.05, p. 157"],
 ["Buildings with 5 or more homes","Only in R-3 and Mixed-Use Commercial","Neighborhood Residential, on 30,000 sq ft or more with 4,400 sq ft per home. Also Village and Mixed-Use Commercial","Table of uses, p. 105","Table 6.03.B, p. 92; §12.06, p. 160"],
+["Tallest apartment building in a neighborhood district","R-3: 40 ft or 3 stories","Neighborhood Residential: 45 ft or 3 stories","§12.05, p. 129","Table 6.03.B, p. 92"],
 ["Space between apartment buildings on one lot","35 ft between sides; 80 ft behind a building","10 ft","§12.06, p. 130","§12.06, p. 161"],
 ["Smallest house","One-story: 960 sq ft with a full basement, 1,040 without","720 sq ft on the first floor","§3.11, p. 65","§12.02, p. 154"],
 ["Smallest duplex or apartment","Duplex: 780 sq ft on the first floor. Apartment: 500, 750 or 900 sq ft for 1, 2 or 3 bedrooms","Duplex: 450 sq ft per home. Apartment: 350, 500 or 750 sq ft for 1, 2 or 3 bedrooms","§11.08, p. 126; §12.06, p. 130","§12.04, p. 156; §12.06, p. 160"],
@@ -54,7 +55,7 @@ const RULES=[
 ];
 /* district changes shown one after another on the page, and offered first in the selector: [today, proposed] */
 const CARDS=[
-["Land moving to a different kind of district",[["RE","SR"],["R-1B","NR"],["RP","RE"],["RP","SR"],["R-1A","SR"],["RE","RP"]]],
-["Districts that get a new name and new rules",[["R-1B","SR"],["R-1C","SR"],["R-1A","NR"],["R-3","NR"],["R-2","NR"]]],
-["Districts that keep their name but get some new rules",[["RP","RP"],["RE","RE"]]]
+["Land that would be rezoned",[["RE","SR"],["R-1B","NR"],["RP","RE"],["RP","SR"],["R-1A","SR"],["RE","RP"]]],
+["New district name, new rules",[["R-1B","SR"],["R-1C","SR"],["R-1A","NR"],["R-3","NR"],["R-2","NR"]]],
+["Same district name, some new rules",[["RP","RP"],["RE","RE"]]]
 ];
