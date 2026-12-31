@@ -12,7 +12,7 @@ const keyZone=m=>SCALE.map(([c,t,ds])=>m==="draft"&&!ds.some(d=>NEW.includes(d))
 const keyPlan=sw("background:#2c72c4","<b>In the plan:</b> denser zoning that fits the Master Plan’s map")+sw("background:repeating-linear-gradient(135deg,#5a0000 0 3px,#d6281e 3px 8px)","<b>Not in the plan:</b> denser zoning than the plan’s map shows")+sw("background:repeating-linear-gradient(45deg,#2c72c4 0 2px,#cfe3f8 2px 7px)","<b>In the plan, not proposed:</b> the plan’s map shows denser housing than the draft allows")+sw("background:#fff;border:2px dashed #141a16;border-radius:50%","Areas the plan marked for possible change to more housing types or mixed use");
 $("key").innerHTML=keyZone("cur");$("keyBox").open=innerWidth>860;
 $("gloss").innerHTML=`<table><caption>What most land in each district would be called. Some land would move to a different kind of district instead.</caption><thead><tr><th>Today</th><th>Proposed</th></tr></thead><tbody>${OLD.map(o=>{const n=RENAME[o]||o;return`<tr><td><b>${o}</b> ${esc(NAMES[o])}</td><td>${o==="C-1"?"No longer a district. The township’s summary says it would become <b>VC</b> Village Commercial or <b>CC</b> Commuter Commercial":o==="C-5"?"No longer a district. The township’s summary says it would become <b>CC</b> Commuter Commercial, but the draft map shows some as <b>LI</b> Light Industrial":n===o?"Same name":`<b>${n}</b> ${esc(NAMES[n])}`}</td></tr>`}).join("")}</tbody></table>`;
-$("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("elamp@plainfieldmi.org");b.textContent="Copied"}catch{b.textContent="Press and hold the address to copy"}};
+$("copy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("communitydevelopment@plainfieldmi.org");b.textContent="Copied"}catch{b.textContent="Press and hold the address to copy"}};
 
 
 /* the today | proposed table */
@@ -73,7 +73,7 @@ function render(title,c,d,unsure,near,plan,edge){
   if(!unsure&&!special)h+=table(c,d);
   if(special&&!unsure)h+=`<p><b>Today:</b> ${esc(label(c))}<br><b>Proposed:</b> ${esc(label(d))}</p>`;
   h+=planLine(plan,edge,unsure?"":c);
-  h+=sayBtn+`<p class="small">${near?"This spot is close to a district boundary. Tap a few spots around it to be sure. ":""}Existing homes, and legal lots smaller than a new minimum, can generally stay. Lots along the Rogue River and its tributaries generally need 50,000 sq ft and 200 ft of width, today and under the draft. For a firm answer, call the township at 616-364-1190.</p>`;
+  h+=sayBtn+`<p class="small">${near?"This spot is close to a district boundary. Check a few spots around it to be sure. ":""}Existing homes, and legal lots smaller than a new minimum, can generally stay. Lots along the Rogue River and its tributaries generally need 50,000 sq ft and 200 ft of width, today and under the draft. For a firm answer, call the township at 616-364-1190.</p>`;
   $("result").innerHTML=h;
 }
 
@@ -151,9 +151,9 @@ function pickStreet(s,hash=true){
   for(const lab of s.l)for(const[x,y]of lab)for(let dx=-9;dx<=9;dx+=3)for(let dy=-9;dy<=9;dy+=3){const k=at(x+dx,y+dy);if(!k)continue;const u=uns(x+dx,y+dy);const e=tally.get(k)||{k,n:0,x:0,y:0,u:0,m:1e9};e.n++;if(u)e.u++;const m=dx*dx+dy*dy+(u?500:0);if(m<e.m&&m>40){e.m=m;e.x=x+dx;e.y=y+dy}tally.set(k,e)}
   const all=[...tally.values()],tot=all.reduce((a,e)=>a+e.n,0),list=all.filter(e=>e.n/tot>.08&&e.m<1e9).sort((a,b)=>b.n-a.n).slice(0,5);
   const f=s.l[0][Math.floor(s.l[0].length/2)];
-  if(!list.length){unlight();center(f[0],f[1],1.3);pin=null;apply();$("result").innerHTML=`${backBtn}<h2>${esc(s.n)}</h2><p><a href="#mapcol" class="lnk">Tap your property on the map</a> to see its zoning.</p>`;return}
+  if(!list.length){unlight();center(f[0],f[1],1.3);pin=null;apply();$("result").innerHTML=`${backBtn}<h2>${esc(s.n)}</h2><p><a href="#mapcol" class="lnk">Click your property on the map</a> to see its zoning.</p>`;return}
   const go=e=>{center(e.x,e.y,1.3);spot(e.x,e.y,"Near "+s.n);const add=document.createElement("div");
-    add.innerHTML=(list.length>1?`<p><b>There is more than one zoning area around this street.</b> Pick one, or <a href="#mapcol" class="lnk">tap your property on the map</a>:</p><div class="picks">${list.map((o,i)=>{const[c,d]=D.pairs[o.k-1];return`<button data-i="${i}" aria-pressed="${o===e}">${esc(o.u/o.n>.5?"Proposed: "+label(d):c===d?label(c)+", same district":label(c)+" → "+label(d))}</button>`}).join("")}</div>`:`<p>This is the zoning around the street’s label on the map. <a href="#mapcol" class="lnk">Tap your property on the map</a> to be sure.</p>`);
+    add.innerHTML=(list.length>1?`<p><b>There is more than one zoning area around this street.</b> Pick one, or <a href="#mapcol" class="lnk">click your property on the map</a>:</p><div class="picks">${list.map((o,i)=>{const[c,d]=D.pairs[o.k-1];return`<button data-i="${i}" aria-pressed="${o===e}">${esc(o.u/o.n>.5?"Proposed: "+label(d):c===d?label(c)+", same district":label(c)+" → "+label(d))}</button>`}).join("")}</div>`:`<p>This is the zoning around the street’s label on the map. <a href="#mapcol" class="lnk">Tap your property on the map</a> to be sure.</p>`);
     $("result").querySelector("h2").after(add);add.querySelectorAll("button").forEach(b=>b.onclick=()=>go(list[+b.dataset.i]))};
   go(list[0]);
 }

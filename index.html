@@ -81,8 +81,8 @@ footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
 <p>Plainfield Charter Township has proposed new zoning for the whole township: what can be built, and where. Compare today’s rules with the proposal.</p>
 <div class="find"><label for="q">Find your street</label>
 <input id="q" type="search" autocomplete="off" placeholder="Try Belmont or Kroes" role="combobox" aria-expanded="false" aria-controls="opts"><div id="opts" role="listbox" hidden></div></div>
-<p class="head2"><b>Not final yet, but the Planning Commission is slated to vote January 26, 2027.</b> Send written comments by <b>January 12</b>. Made by residents, not the township.</p>
-<nav class="jump" aria-label="On this page"><a href="#districts">Changes by district</a><a href="#rulebook">Rule changes</a><a href="#comment">How to comment</a></nav>
+<p class="head2"><b>Not final yet, but the Planning Commission is slated to vote January 26, 2027.</b> Send written comments by <b>January 12</b>, and come to the meeting. Made by residents, not the township.</p>
+<nav class="jump" aria-label="On this page"><a href="#districts">Changes by district</a><a href="#rulebook">Rule changes</a><a href="#comment">How to be heard</a></nav>
 </div></header>
 
 <section class="band"><div class="wrap main">
@@ -91,20 +91,20 @@ footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
 <div class="bar"><div class="seg" role="group" aria-label="Map view"><button id="mCur" aria-pressed="true">Today</button><button id="mDraft" aria-pressed="false">Proposed</button><button id="mSwipe" aria-pressed="false">Slider</button></div>
 <div class="seg" role="group" aria-label="Zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button></div></div>
 <div id="view"><div id="stage"><img id="imgCur" src="today.jpg" alt="Today’s zoning"><div id="right"><img id="imgDraft" src="proposed.jpg" alt="Proposed zoning"></div><img id="chg" src="outline.png" alt=""><img id="imgPlan" alt="" hidden><canvas id="hl" hidden></canvas></div>
-<div id="hint">Tap any spot to see its rules</div>
+<div id="hint">Click or tap any spot to see its rules</div>
 <div id="pin" hidden></div><div class="tag" id="tagL">Today</div><div class="tag" id="tagR">Proposed</div>
 <div id="handle" role="slider" tabindex="0" aria-label="Compare today and proposed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span>◀ slide ▶</span></div></div>
 <button id="goRes">See today’s and proposed rules ↓</button>
 <details id="keyBox"><summary>What the colors mean</summary><p class="key" id="key"></p></details>
 <div class="bar" style="margin:12px 0"><button id="zFit" class="tog">Whole map</button><button id="tPlan" class="tog" aria-pressed="false">Compare with the Master Plan</button></div>
-<details id="noteZone"><summary>How to use this map</summary><ul class="small"><li>Tap a spot to compare its rules. On a phone, use two fingers to move or zoom.</li><li>Switch between <b>Today</b> and <b>Proposed</b>. Where the color changes, the zoning would change. Some rules would change within a color too.</li><li>White stripes mean today’s zoning was hard to read.</li><li>We redrew the township’s maps in matching colors. The <a href="#docs">originals</a> are linked below.</li></ul></details>
+<details id="noteZone"><summary>How to use this map</summary><ul class="small"><li>Click or tap a spot to compare its rules. On a phone, use two fingers to move or zoom.</li><li>Switch between <b>Today</b> and <b>Proposed</b>. Where the color changes, the zoning would change. Some rules would change within a color too.</li><li>White stripes mean today’s zoning was hard to read.</li><li>We redrew the township’s maps in matching colors. The <a href="#docs">originals</a> are linked below.</li></ul></details>
 <p class="small" id="notePlan" hidden>The Master Plan is the township’s 2024 long-range guide, not a mandate, and it doesn’t limit other changes. So “not in the plan” doesn’t mean a change isn’t allowed. On about two-thirds of the striped red land, today’s zoning is already denser than the plan’s map shows. Uncolored land isn’t getting denser zoning or can’t be compared. Areas are approximate.</p>
 </div>
-<div id="result" aria-live="polite"><div class="start"><h2>See what would change for you</h2><p><a href="#q" class="toSearch">Search your street</a> or <a href="#mapcol" class="lnk">tap your property on the map</a>. You’ll see today’s rules next to the proposed ones.</p><p>Just browsing? <a href="#districts">See the changes by district</a>.</p></div></div>
+<div id="result" aria-live="polite"><div class="start"><h2>See what would change for you</h2><p><a href="#q" class="toSearch">Search your street</a> or <a href="#mapcol" class="lnk">click your property on the map</a>. You’ll see today’s rules next to the proposed ones.</p><p>Just browsing? <a href="#districts">See the changes by district</a>.</p></div></div>
 </div></section>
 
 <section class="band alt" id="districts"><div class="wrap"><h2>What would change in each district</h2>
-<p>A district is a zone with its own rules. Pick a change to see it on the map with a full table, or <a href="#mapcol" class="lnk">tap your property on the map</a>.</p>
+<p>A district is a zone with its own rules. Pick a change to see it on the map with a full table, or <a href="#mapcol" class="lnk">click your property on the map</a>.</p>
 <div class="verdict"><b>Two changes reach across many districts</b><ul><li><b class="in">Less public say on clustered homes:</b> today, grouping homes on smaller lots takes a rezoning, with mailed notice and public hearings before a decision. In Rural Estate and Suburban Residential, the draft would let the Planning Commission approve these plans without a required hearing or mailed notice. It would also allow up to 25% more homes than the usual limit. Sites need public water and sewer, or an agreement to connect later.</li><li><b class="in">Backyard and in-law units:</b> in almost every residential district, homeowners who live on site could add one accessory dwelling unit (ADU). Today, ADUs are allowed only in Mixed-Use Commercial.</li></ul></div>
 <div id="cards"></div>
 <p class="small">Acres are our estimates. Smaller changes are in the list above the map. Mobile home parks would only get a new district name. Existing homes can generally stay.</p>
@@ -112,17 +112,17 @@ footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
 
 <section class="band say" id="comment"><div class="wrap two">
 <div><h2>For it, against it, or just have questions? Speak up.</h2>
-<div class="dates"><div><span class="date">Tue, Jan 12</span>Written comments are due to be in the Planning Commission’s meeting packet, according to township staff.</div>
-<div><span class="date">Tue, Jan 26</span>The Planning Commission is slated to vote on its recommendation to the Township Board. The public hearing was December 8, but written comments are accepted until this meeting. There’s usually time to speak, but writing is the surest way to be considered. Check the township’s agenda for the time.</div>
-<div><span class="date">After that</span>The Township Board makes the final decision. That date isn’t set yet.</div></div></div>
+<div class="dates"><div><span class="date">Tue, Jan 12</span>Our suggested date for sending written comments. Township staff say they’ll forward all comments to the Planning Commission before the January 26 meeting. Two weeks gives commissioners time to read yours.</div>
+<div><span class="date">Tue, Jan 26</span>The Planning Commission is slated to vote on its recommendation to the Township Board. The public hearing was December 8, but written comments are accepted until this meeting. <b>Please come, even if you’ve written.</b> Only six members of the public came to the hearing. State law gives the public a chance to speak at every meeting, and a minute is plenty. Even if you don’t speak, a full room shows people care. It’s at Township Hall, 6161 Belmont Ave NE. The time isn’t posted yet; December’s meeting was at 6:30 pm.</div>
+<div><span class="date">After that</span>The Township Board makes the final decision at a public meeting. You can speak there too. That date isn’t set yet.</div></div></div>
 <div><h3>Where to send a comment</h3>
-<p><b>Peter Elam, Senior Planner</b><br><a href="mailto:elamp@plainfieldmi.org?subject=Comment%20on%20the%20proposed%20zoning%20for%20the%20Planning%20Commission">elamp@plainfieldmi.org</a> <button id="copy">Copy email</button><br>616-364-1190<br>6161 Belmont Ave NE, Belmont, MI 49306</p>
+<p><b>Community Development Department</b><br><a href="mailto:communitydevelopment@plainfieldmi.org?subject=Comment%20on%20the%20proposed%20zoning%20for%20the%20Planning%20Commission">communitydevelopment@plainfieldmi.org</a> <button id="copy">Copy email</button><br>616-364-1190<br>6161 Belmont Ave NE, Belmont, MI 49306</p>
 <h3>What to include</h3><ul><li>Your name and street</li><li>Whether you support it, oppose it, or have a question</li><li>The part that matters to you, such as lot size, duplexes or a specific area</li><li>A request that it go to the Planning Commission</li></ul><p class="small" style="margin-top:10px">Comments sent to the township can become public, so leave out anything private.</p></div>
 </div></section>
 
 <section class="band"><div class="wrap"><h2>Reasons people may support it or have concerns</h2><div class="two">
 <div><h3>In favor</h3><ul><li>More kinds of housing, including options for downsizing, first homes and family members.</li><li>Owners could do more with their own land, such as adding a small second home (an accessory dwelling unit, or ADU).</li><li>Fewer districts and a shorter, simpler rulebook.</li><li>More places where homes and small businesses can mix, such as Belmont Village.</li><li>The township’s consultant says it carries out the 2024 Master Plan.</li></ul></div>
-<div><h3>Concerns</h3><ul><li>Less public say: in Rural Estate and Suburban Residential, the Planning Commission could approve homes clustered on smaller lots, with up to 25% more homes, without a required hearing or mailed notice. Today that takes a rezoning, with both.</li><li>Smaller lots and more homes could change the look and feel of some neighborhoods.</li><li>More homes can mean more traffic and more demand on roads, sewer, water and schools.</li></ul></div>
+<div><h3>Concerns</h3><ul><li>Less public say: in Rural Estate and Suburban Residential, the Planning Commission could approve homes clustered on smaller lots, with up to 25% more homes, without a required hearing or mailed notice. Today that takes a rezoning, with both.</li><li>Smaller lots and more homes could change the look and feel of some neighborhoods.</li><li>More homes need roads, water, sewer and schools that can keep up. We found no study in the December hearing materials showing they can. The 2024 Master Plan calls for a township transportation plan, but we found no record of one. A 2025 traffic study already projects an F, the worst grade, for morning traffic at Kroes and Northland by 2030.</li></ul></div>
 </div><p class="small" style="margin-top:14px">A zoning change doesn’t build anything or make anyone sell or divide land. It changes what an owner could ask to do later. Private rules, such as HOA covenants, still apply.</p></div></section>
 
 <section class="band" id="rulebook"><div class="wrap"><h2>Old and new rules compared</h2>
@@ -133,7 +133,7 @@ footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
 
 <section class="band alt"><div class="wrap two">
 <div><h2>Read the township’s documents</h2><ul id="docs"></ul></div>
-<div><h2>Before you rely on this page</h2><ul><li><b>It’s a guide, not a legal answer.</b> For a specific property, check the official maps or call the township at 616-364-1190.</li><li><b>Map lines are approximate.</b> We redrew the township’s maps, so lines can be off by about 30 feet. Near a boundary, tap a few spots.</li><li><b>The tables cover the main rules, not every rule.</b> If a table and the ordinance differ, go by the ordinance. River, floodplain and wellhead areas have extra limits.</li><li><b>Some recent rezonings may be missing.</b> Today’s map is from January 2025. We added the Kroes Farm development, approved in November 2025.</li><li><b>The proposal could still change.</b> This page uses the draft ordinance posted December 3, 2026, and the draft map posted December 7. Last updated December 28, 2026.</li></ul></div>
+<div><h2>Before you rely on this page</h2><ul><li><b>It’s a guide, not a legal answer.</b> For a specific property, check the official maps or call the township at 616-364-1190.</li><li><b>Map lines are approximate.</b> We redrew the township’s maps, so lines can be off by about 30 feet. Near a boundary, check a few spots.</li><li><b>The tables cover the main rules, not every rule.</b> If a table and the ordinance differ, go by the ordinance. River, floodplain and wellhead areas have extra limits.</li><li><b>Some recent rezonings may be missing.</b> Today’s map is from January 2025. We added the Kroes Farm development, approved in November 2025.</li><li><b>The proposal could still change.</b> This page uses the draft ordinance posted December 3, 2026, and the draft map posted December 7. Last updated December 31, 2026.</li></ul></div>
 </div></section>
 
 <section class="band"><div class="wrap">
