@@ -144,7 +144,24 @@ $("clear").onclick=()=>{unlight();start();apply()};
 $("cards").innerHTML=CARDS.map(([g,l])=>`<h3>${esc(g)}</h3><div class="cards">${l.map(([c,d])=>{const v=verdict(c,d);return`<button class="show" data-p="${c}|${d}"><b><i class="sw" style="background:${COL[c]}"></i>${esc(label(c))}${c===d?"":` → <i class="sw" style="background:${COL[d]}"></i>&#8288;${esc(label(d))}`}</b><span>${v[1]} <span class="more">${v[2]}</span></span><em>${total(c,d)} acres · <u>See map and table</u></em></button>`}).join("")}</div>`).join("");
 $("cards").addEventListener("click",e=>{const b=e.target.closest(".show");if(!b)return;const[c,d]=b.dataset.p.split("|");ready.then(()=>{showPair(c,d);toMap()})});
 /* street search */
-const S=D.streets.map(([n,l])=>({n,l,k:n.toLowerCase().replace(/ ne$/,"").replace(/[^a-z0-9 ]/g,""),s:slug(n)}));
+const LONG={dr:"drive",ct:"court",av:"avenue",ave:"avenue",st:"street",ln:"lane",rd:"road",trl:"trail",tr:"trail",blvd:"boulevard",pl:"place",pkwy:"parkway",cir:"circle",ter:"terrace",hwy:"highway",blf:"bluff",rdg:"ridge",crk:"creek",vw:"view",hl:"hill",lk:"lake",pt:"point",pte:"pointe"},DIR={n:"north",s:"south",e:"east",w:"west"},NUM={4:"four",5:"five",6:"six",7:"seven",9:"nine",10:"ten"};
+/* "W River Dr" and "West River Drive" become the same words; anything after NE (city, state, ZIP) is dropped */
+const words=t=>{let w=t.toLowerCase().replace(/['’]/g,"").replace(/\bn\.\s*e\b\.?/g,"ne").replace(/(\d)(mi)/g,"$1 $2").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);
+  const c=w.findIndex((x,i)=>i&&(x==="ne"||x==="northeast"));if(c>0)w=w.slice(0,c);
+  return w.map((x,i)=>i===0&&w.length>1&&x==="st"?"saint":i===0&&w.length>1&&DIR[x]?DIR[x]:x==="mi"&&/^\d+$/.test(w[i-1]||"")?"mile":i&&LONG[x]||x)};
+const ENDS=new Set(["drive","court","avenue","street","lane","road","trail","boulevard","place","parkway","circle","terrace","highway"]);
+const S=D.streets.map(([n,l])=>{const w=words(n),ks=[w];if(w[1]==="mile"&&NUM[w[0]])ks.push([NUM[w[0]],...w.slice(1)]);
+  return{n,l,s:slug(n),t:w.join(" "),ks:ks.map(k=>({all:k.join(""),core:(k.length>1&&ENDS.has(k[k.length-1])?k.slice(0,-1):k).join(""),from:k.map((_,i)=>k.slice(i).join(""))}))}});
+const HOUSE=/^\s*#?\d{3,5}[a-z]?[\s,]+(?=\S)/i;
+function findStreets(t){
+  const w=words(t.replace(HOUSE,"")),z=w.join("");if(!z)return[];
+  /* "Sun Dr" may be Sun Drive or a half-typed Sun Drop */
+  const last=(t.toLowerCase().match(/[a-z]+$/)||[""])[0],half=LONG[last]&&w.length>1?w.slice(0,-1).join("")+last:z;
+  /* extra words, such as a city or a "Dr" the map leaves out: drop them from the end until a whole street name is left */
+  let cut="";for(let i=w.length-1;i>0&&!cut;i--){const c=w.slice(0,i).join("");if(S.some(s=>s.ks.some(k=>k.all===c||k.core===c)))cut=c}
+  const rank=k=>k.all===z||k.core===z?0:k.all.startsWith(z)?1:half!==z&&k.all.startsWith(half)?3:k.from.some(f=>f.startsWith(z))?2:cut&&(k.all===cut||k.core===cut)?3:z.length>2&&k.all.includes(z)?4:9;
+  return S.map(s=>({s,r:Math.min(...s.ks.map(rank))})).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||(b.s.t===w.join(" "))-(a.s.t===w.join(" "))||a.s.n.localeCompare(b.s.n)).slice(0,7).map(o=>o.s);
+}
 function pickStreet(s,hash=true){
   $("q").value=s.n;close();if(hash)history.replaceState(null,"","#"+s.s);
   const tally=new Map();
@@ -153,17 +170,16 @@ function pickStreet(s,hash=true){
   const f=s.l[0][Math.floor(s.l[0].length/2)];
   if(!list.length){unlight();center(f[0],f[1],1.3);pin=null;apply();$("result").innerHTML=`${backBtn}<h2>${esc(s.n)}</h2><p><a href="#mapcol" class="lnk">Click your property on the map</a> to see its zoning.</p>`;return}
   const go=e=>{center(e.x,e.y,1.3);spot(e.x,e.y,"Near "+s.n);const add=document.createElement("div");
-    add.innerHTML=(list.length>1?`<p><b>There is more than one zoning area around this street.</b> Pick one, or <a href="#mapcol" class="lnk">click your property on the map</a>:</p><div class="picks">${list.map((o,i)=>{const[c,d]=D.pairs[o.k-1];return`<button data-i="${i}" aria-pressed="${o===e}">${esc(o.u/o.n>.5?"Proposed: "+label(d):c===d?label(c)+", same district":label(c)+" → "+label(d))}</button>`}).join("")}</div>`:`<p>This is the zoning around the street’s label on the map. <a href="#mapcol" class="lnk">Tap your property on the map</a> to be sure.</p>`);
+    add.innerHTML=(list.length>1?`<p><b>There is more than one zoning area around this street.</b> Pick one, or <a href="#mapcol" class="lnk">click your property on the map</a>:</p><div class="picks">${list.map((o,i)=>{const[c,d]=D.pairs[o.k-1];return`<button data-i="${i}" aria-pressed="${o===e}">${esc(o.u/o.n>.5?"Proposed: "+label(d):c===d?label(c)+", same district":label(c)+" → "+label(d))}</button>`}).join("")}</div>`:`<p>This is the zoning around the street’s label on the map. <a href="#mapcol" class="lnk">Click your property on the map</a> to be sure.</p>`);
     $("result").querySelector("h2").after(add);add.querySelectorAll("button").forEach(b=>b.onclick=()=>go(list[+b.dataset.i]))};
   go(list[0]);
 }
 const q=$("q"),opts=$("opts");let cand=[],on=-1;
 const close=()=>{opts.hidden=true;q.setAttribute("aria-expanded","false");on=-1};
 function suggest(){
-  const v=q.value.toLowerCase().replace(/^\s*\d{3,5}\s+/,"").replace(/[^a-z0-9 ]/g,"").replace(/\b(street|road|drive|avenue|lane|court|northeast|ne)\b/g,m=>({street:"st",road:"rd",drive:"dr",avenue:"ave",lane:"ln",court:"ct"}[m]||"")).trim();
-  if(!v){close();return}
-  const z=v.replace(/ /g,"");cand=S.map(s=>{const k=s.k.replace(/ /g,"");return{s,r:k.startsWith(z)?0:s.k.split(" ").some(w=>w.startsWith(z))?1:k.includes(z)?2:9}}).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||a.s.n.localeCompare(b.s.n)).slice(0,7).map(o=>o.s);
-  opts.innerHTML=cand.length?cand.map((s,i)=>`<button role="option" data-i="${i}">${esc(s.n)}</button>`).join(""):`<p>No match. Try part of the name, or <a href="#mapcol" class="lnk">tap your property on the map</a>.</p>`;
+  cand=findStreets(q.value);
+  if(!cand.length&&!/[a-z]/i.test(q.value)){close();return}
+  opts.innerHTML=cand.length?cand.map((s,i)=>`<button role="option" data-i="${i}">${esc(s.n)}</button>`).join(""):`<p>No match. Try just the street name, or <a href="#mapcol" class="lnk">click your property on the map</a>.</p>`;
   opts.hidden=false;q.setAttribute("aria-expanded","true");on=-1;
 }
 /* on phones a search stops at the map, with the street pinned; the button under the map leads to the rules */
