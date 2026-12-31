@@ -36,7 +36,7 @@ input,select{font:17px "Public Sans",system-ui,sans-serif;min-height:52px;width:
 #opts{position:absolute;z-index:9;left:0;right:0;top:100%;margin-top:4px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #opts button{display:block;width:100%;text-align:left;border-radius:0;border-bottom:1px solid var(--line)}
 #opts button.on,#opts button:hover{background:var(--hit)}#opts p{padding:12px 14px;margin:0}
-.head2{font-size:15px;margin:14px 0 0;color:#dce8dd}
+.head2{margin:16px 0 0}.head2 p{margin:0 0 4px}.head2 li{margin-bottom:4px}.by{font-size:15px;margin:6px 0 0;color:#dce8dd}
 button{font:600 16px "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -88,8 +88,10 @@ footer{font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
 <p>Plainfield Township is rewriting its zoning rules and map, which determine what can be built near you. Compare today’s rules with the proposal.</p>
 <div class="find"><label for="q">Find your street</label>
 <input id="q" type="search" autocomplete="off" placeholder="Try Belmont or Kroes" role="combobox" aria-expanded="false" aria-controls="opts"><div id="opts" role="listbox" hidden></div></div>
-<p class="head2"><b>Not final yet: the Planning Commission is slated to vote January 26, 2027.</b> Write by <b>January 12</b>, so commissioners have time to read your comment, then come to the meeting. Made by residents, not the township.</p>
-<nav class="jump" aria-label="On this page"><a href="#comment">How to be heard</a><a href="#districts">Changes by district</a><a href="#rulebook">Rule changes</a></nav>
+<div class="head2"><p>It’s not final yet. Get informed, then speak up:</p>
+<ul><li><b>WRITE by Tue, Jan 12,</b> so commissioners have time to read it.</li><li><b>SHOW UP Tue, Jan 26, 6:30 pm.</b> The Planning Commission is slated to vote.</li></ul></div>
+<nav class="jump" aria-label="On this page"><a href="#comment">How to write and show up</a><a href="#districts">Changes by district</a><a href="#rulebook">Rule changes</a></nav>
+<p class="by">Made by residents, not the township.</p>
 </div></header>
 
 <section class="band"><div class="wrap main">
