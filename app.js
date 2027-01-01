@@ -1,7 +1,5 @@
 {
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-/* a refresh starts at the top of the page; Back and Forward still return to where you were */
-if((performance.getEntriesByType("navigation")[0]||{}).type==="reload"){history.scrollRestoration="manual";const top=()=>scrollTo({top:0,behavior:"instant"});top();addEventListener("load",()=>{top();setTimeout(()=>{history.scrollRestoration="auto"},500)})}
 const label=c=>NAMES[c]?`${NAMES[c]} (${c})`:c;
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 $("docs").innerHTML=DOCS.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("");
@@ -189,8 +187,8 @@ function suggest(){
   opts.innerHTML=cand.length?cand.map((s,i)=>`<button role="option" id="opt${i}" aria-selected="false" tabindex="-1" data-i="${i}">${esc(s.n)}</button>`).join(""):`<p>No match. Try just the street name, or <a href="#mapcol" class="lnk">click or tap your property on the map</a>.</p>`;
   opts.hidden=false;q.setAttribute("aria-expanded","true");q.removeAttribute("aria-activedescendant");on=-1;
 }
-/* on phones a search stops at the map, with the street pinned; the button under the map leads to the rules */
-const choose=s=>{q.blur();ready.then(()=>{pickStreet(s);if(phone())toMap()})};
+/* a search goes to the map, with the street pinned; on phones the button under the map leads to the rules */
+const choose=s=>{q.blur();ready.then(()=>{pickStreet(s);toMap()})};
 q.addEventListener("input",suggest);q.addEventListener("focus",()=>q.select());
 q.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(opts.hidden||!cand.length)return;e.preventDefault();on=(on+(e.key==="ArrowDown"?1:-1)+cand.length)%cand.length;[...opts.children].forEach((b,i)=>{b.classList.toggle("on",i===on);b.setAttribute("aria-selected",i===on)});q.setAttribute("aria-activedescendant","opt"+on)}else if(e.key==="Enter"&&cand.length&&!opts.hidden){e.preventDefault();q.blur();choose(cand[Math.max(0,on)])}else if(e.key==="Escape")close()});
 opts.addEventListener("click",e=>{const b=e.target.closest("button");if(b)choose(cand[+b.dataset.i])});

@@ -16,6 +16,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+/* Every opening starts at the top, even from an address that ends in a section name such as #comment. Coming Back from a link on this page returns to where you were. */
+(()=>{let back=false;try{back=sessionStorage.getItem("left")==="1"&&(performance.getEntriesByType("navigation")[0]||{}).type==="back_forward";sessionStorage.removeItem("left")}catch{}
+addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(a&&a.target!=="_blank")try{sessionStorage.setItem("left","1")}catch{}});
+if(back)return;
+history.scrollRestoration="manual";
+if(/^#(comment|rulebook|districts|changes|docs|mapcol|q)$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
+/* if the reader has already started scrolling while pictures load, leave them where they are */
+let moved=false;for(const n of["touchstart","pointerdown","wheel","keydown"])addEventListener(n,()=>{moved=true},{once:true,passive:true,capture:true});
+const top=()=>{if(!moved)scrollTo({top:0,behavior:"instant"})};
+addEventListener("DOMContentLoaded",top);addEventListener("load",()=>{top();setTimeout(()=>{history.scrollRestoration="auto"},500)})})();
+</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111713);--ink:light-dark(#141a16,#e8eee9);--mute:light-dark(#4f5a53,#a9b5ad);--line:light-dark(#d8ddd9,#2e3832);--band:light-dark(#21412c,#183121);--bandink:#f4f8f3;--soft:light-dark(#f2f5f2,#18201b);--hit:light-dark(#fdebc8,#4a3511);--acc:#e8961e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
